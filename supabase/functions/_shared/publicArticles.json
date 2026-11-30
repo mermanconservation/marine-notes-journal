@@ -1,0 +1,181 @@
+{
+  "articles": [
+    {
+      "id": 1,
+      "doi": "MNJ-2026-001",
+      "title": "Unusual 2025 interactions of Iberian Orcinus orca with sailing vessels: behaviour patterns and conservation responses",
+      "authors": "Dr. Maria Fernanda Silva",
+      "orcidIds": [],
+      "type": "Conservation News",
+      "publicationDate": "2026-01-01",
+      "pdfUrl": "/manuscripts/2026/vol1-iss1-Unusual-2025-interactions-of-Iberian-Orcinus-orca-with-sailing-vessels-behaviour-patterns-and-conservation-responses.pdf",
+      "resolverUrl": "https://www.marinenotesjournal.com/doi/MNJ-2026-001",
+      "volume": "1",
+      "issue": "1",
+      "abstract": "During 2025, the Iberian killer whale (Orcinus orca) population exhibited an ongoing pattern of interactions with sailing boats, mainly along the Portuguese Atlantic coast and Strait of Gibraltar. This report provides an updated overview of incidents recorded from January to October 2025, analysing their geographic distribution, frequency, and behavioural characteristics. The study explores possible motivations, cultural transmission, and management strategies for both conservationists and mariners.",
+      "pages": "1-5",
+      "metrics": {
+        "citations": 0,
+        "downloads": 0,
+        "views": 0,
+        "altmetricScore": 0,
+        "socialShares": 0
+      }
+    },
+    {
+      "id": 2,
+      "doi": "MNJ-2026-002",
+      "title": "The Environmental Risks of a Floating LNG Terminal in the Pagasetic Gulf",
+      "authors": "Christos Taklis",
+      "orcidIds": [],
+      "type": "Technical Report / Risk Assessment",
+      "publicationDate": "2026-01-01",
+      "pdfUrl": "/manuscripts/2026/vol1-iss1-The-Environmental-Risks-of-a-Floating-LNG-Terminal-in-the-Pagasetic-Gulf.pdf",
+      "resolverUrl": "https://www.marinenotesjournal.com/doi/MNJ-2026-002",
+      "volume": "1",
+      "issue": "1",
+      "abstract": "This report assesses the environmental risks associated with the proposed floating liquefied natural gas terminal in the Pagasetic Gulf, an enclosed marine system in central Greece. The study is based on long term ecological monitoring by Merman Conservation, which includes systematic field observations of marine mammals, fish nurseries, seabirds, and seagrass habitats. The evidence shows that the project could alter the ecological balance of the gulf through increased underwater activity, thermal discharge, accidental fuel leakage, reduced water quality, and disturbance of sensitive breeding and feeding zones. Particular concern arises for resident dolphins, Posidonia oceanica seagrass meadows, and nursery grounds supporting commercial fisheries. The findings emphasize that the enclosed nature of the Pagasetic Gulf intensifies potential environmental impacts and supports the need for precautionary decision making and stronger conservation focused management before any industrial development proceeds.",
+      "pages": "6-17",
+      "metrics": {
+        "citations": 0,
+        "downloads": 0,
+        "views": 0,
+        "altmetricScore": 0,
+        "socialShares": 0
+      }
+    },
+    {
+      "id": 3,
+      "doi": "MNJ-2026-003",
+      "title": "Juvenile Humpback Whale Recorded in the Pagasetic Gulf, Greece",
+      "authors": "Christos Taklis",
+      "orcidIds": [
+        "0000-0001-9181-0292"
+      ],
+      "type": "Conservation News",
+      "publicationDate": "2026-02-12",
+      "pdfUrl": "/manuscripts/2026/vol1-iss1-Juvenile-Humpback-Whale-Recorded-in-the-Pagasetic-Gulf-Greece.pdf",
+      "resolverUrl": "https://www.marinenotesjournal.com/doi/MNJ-2026-003",
+      "volume": "1",
+      "issue": "1",
+      "abstract": "On 24 January 2026, multiple independent reports confirmed the presence of a juvenile humpback whale (Megaptera novaeangliae) inside the Pagasetic Gulf, an area where sightings of large baleen whales are considered extremely rare. Winter swimmers between Volos and Agria first observed the animal, and later the same day, by a small fishing boat near Almyros, recorded it on video, where it appeared to be moving slowly and was possibly injured or distressed. According to eyewitness accounts and local media coverage, this is the first confirmed appearance of a whale in the Pagasetic Gulf in approximately 87 years, highlighting the exceptional nature of the event. The sighting has generated both scientific interest and serious conservation concern.",
+      "pages": "18-20"
+    },
+    {
+      "id": 4,
+      "doi": "MNJ-2026-004",
+      "title": "Nudibranch Diversity of South-East Pelion, Greece: An Eight-Year Citizen Science and Field Research Record (2017–2025)",
+      "authors": "Christos Taklis",
+      "orcidIds": [
+        "0000-0001-9181-0292"
+      ],
+      "type": "Observational Reports",
+      "publicationDate": "2026-04-13",
+      "pdfUrl": "/manuscripts/2026/vol1-iss1-nudibranch-diversity-of-south-east-pelion-greece-an-eight-year-citizen-science-and-field-research-record-2017-2025.pdf",
+      "resolverUrl": "https://www.marinenotesjournal.com/doi/MNJ-2026-004",
+      "volume": "1",
+      "issue": "1",
+      "abstract": "We report 152 georeferenced observations of nudibranch molluscs (Gastropoda: Nudibranchia) recorded in the shallow coastal waters of South-East Pelion, Magnesia, Greece between June 2017 and June 2025. Systematic monitoring was conducted primarily via snorkelling and freediving at depths of 0.5–3.0 m across nine survey sites spanning approximately 9.5 km of coastline from Ammitsa to Platanias. A total of 13 confirmed species were identified, with 83% of records attaining Research Grade status on the iNaturalist citizen science platform under the BiodiversityGR project. The assemblage is dominated by aeolid nudibranchs (suborder Aeolidina, 93% of records), particularly Cratena peregrina (53 records, 40.2%) and Flabellina affinis (36 records, 27.3%). Observations are strongly seasonal, with 72% of records in June.",
+      "pages": "21-33"
+    },
+    {
+      "id": 5,
+      "doi": "MNJ-2026-005",
+      "title": "Shark Sightings and Strandings Along the UK South Coast and Adjacent Waters, January 2025–June 2026: An Observational Compilation from Citizen Science and Media Reports",
+      "authors": "Oliver Taylor",
+      "orcidIds": [],
+      "type": "Observational Reports",
+      "publicationDate": "2026-06-29",
+      "pdfUrl": "/manuscripts/2026/vol1-iss1-shark-sightings-strandings-uk-south-coast-2025-2026.pdf",
+      "resolverUrl": "https://www.marinenotesjournal.com/doi/MNJ-2026-005",
+      "volume": "1",
+      "issue": "1",
+      "abstract": "This report compiles thirteen shark sighting and stranding records from the UK South Coast and adjacent waters (Cornwall, Devon, Dorset, the Isle of Wight, Sussex, Wales, and the Channel Islands) reported between January 2025 and June 2026. Records were drawn from wildlife trust bulletins, local news outlets, an observatory sightings log, a rescue charity stranding report, university research news, and public social media posts, and were assigned a three-tier confidence rating (High, Medium, Low) based on source reliability and corroboration. Eight species or species groups are represented, including thresher shark (Alopias vulpinus), basking shark (Cetorhinus maximus), porbeagle shark, small-spotted catshark (Scyliorhinus canicula), smooth-hound shark, and a smalltooth sand tiger shark (Odontaspis ferox) stranding on Jersey, a species only first confirmed in UK and Irish waters in 2023. The compilation illustrates both the value and the limitations of media- and citizen-sourced elasmobranch records for regional monitoring, and is offered as a descriptive baseline to support further verification and longer-term trend analysis.",
+      "pages": "34-43"
+    },
+    {
+      "id": 6,
+      "doi": "MNJ-2026-006",
+      "title": "First documented occurrence and evidence of local establishment of the non-indigenous crab Percnon gibbesi at Theotokos, southeastern Pelion, Greece",
+      "authors": "Christos Taklis",
+      "orcidIds": [
+        "0000-0001-9181-0292"
+      ],
+      "type": "Research Article",
+      "publicationDate": "2026-08-02",
+      "pdfUrl": "/manuscripts/2027/vol2-iss1-percnon-gibbesi-theotokos-southeastern-pelion-greece.pdf",
+      "resolverUrl": "https://www.marinenotesjournal.com/doi/MNJ-2026-006",
+      "volume": "2",
+      "issue": "1",
+      "abstract": "The non-indigenous nimble spray crab Percnon gibbesi (H. Milne Edwards, 1853) has expanded rapidly across the Mediterranean Sea, including the Aegean and Ionian Seas, since its first regional record in 1999. We report the first documented occurrence of the species at Theotokos, southeastern Pelion, central Aegean Sea, Greece. An initial coastal biodiversity survey conducted under the NATIV-PELION monitoring programme recorded and photographed two individuals on 21 July 2026. A targeted follow-up survey on 22 July 2026 recorded 32 individuals at and around 39.19358894° N, 23.34314461° E, spanning size classes from small juveniles to large adults. Several specimens occupied crevices and sheltered interstices within the shallow rocky substrate, forming a dense local aggregation consistent with a probable settlement and refuge site. The co-occurrence of multiple size classes indicates that the record reflects more than the arrival of one or two transient individuals, and instead constitutes preliminary evidence of an established or actively establishing local population. Quantitative follow-up surveys are needed to characterise population density, spatial extent, reproductive status, and potential ecological interactions with native shallow-water grazers and benthic assemblages.",
+      "pages": "1-7"
+    },
+    {
+      "id": 7,
+      "doi": "MNJ-2026-007",
+      "title": "Opportunistic Relocation of Massive Coral Colonies in the Arabian Gulf: Survival Outcomes from a Coastal Development Mitigation Case Report",
+      "authors": "Diego Lozano-Cortés, Riaan van der Merwe, Ali Alshafie, Karuppasamy Manikandan, Sudhanshu Dixit",
+      "orcidIds": [
+        "0000-0002-7046-7955",
+        "0000-0001-9035-562X",
+        "",
+        "0000-0003-4975-3938",
+        "0000-0003-0056-1409"
+      ],
+      "type": "Case Report",
+      "publicationDate": "2026-10-21",
+      "pdfUrl": "/manuscripts/2027/vol2-iss1-opportunistic-relocation-of-massive-coral-colonies-arabian-gulf.pdf",
+      "resolverUrl": "https://www.marinenotesjournal.com/doi/MNJ-2026-007",
+      "volume": "2",
+      "issue": "1",
+      "abstract": "Coral relocation is frequently used as a mitigation action when coastal construction affects reef habitat, yet applied outcomes are rarely reported for whole massive colonies in thermally extreme marginal seas. This case report documents an opportunistic whole colony relocation conducted during marine construction activities in the Saudi Arabian Gulf. Thirty-seven colonies belonging to Dipsastraea, Platygyra, and Porites were detached from a nearshore source reef, transported submerged in shaded aerated seawater, and reattached at a recipient site approximately 18 km away and 5 m deep. Colonies were fixed to either natural seabed or introduced concrete bases using underwater epoxy and were monitored after approximately 15 and 20 months. Overall survival after 20 months was 35.1%. Survival was 35.7% for Dipsastraea, 42.1% for Platygyra, and 0% for Porites. Final colony fate included 13 colonies alive, 20 dead in situ, and 4 missing/detached after 20 months. Exploratory logistic regression did not detect significant effects of genus or attachment substrate on survival, but inference was limited by the small sample size, uneven genus representation, complete mortality of Porites, and absence of control colonies. Missing and detached colonies were treated as non survivors because they were functionally lost from the mitigation site. This case provides a practical benchmark for evaluating coral relocation under real project constraints and identifies three management lessons: field conditions during relocation should be documented carefully, attachment design is a critical failure point, and post relocation monitoring should extend beyond one year to capture delayed mortality and mechanical loss.",
+      "pages": "8-25",
+      "supplementaryFiles": [
+        {
+          "name": "Supplementary Table S1",
+          "url": "/manuscripts/2027/supplementary/MNJ-2026-007-Supplementary-Table-S1.pdf"
+        },
+        {
+          "name": "Supplementary Table S2",
+          "url": "/manuscripts/2027/supplementary/MNJ-2026-007-Supplementary-Table-S2.pdf"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "doi": "MNJ-2026-008",
+      "title": "Citizen-science recording during UK National Marine Week 2026: a descriptive analysis of an iNaturalist export",
+      "authors": "Christos Taklis, Oliver Taylor",
+      "orcidIds": [
+        "0000-0001-9181-0292"
+      ],
+      "type": "Short Communication",
+      "publicationDate": "2026-11-30",
+      "pdfUrl": "/manuscripts/2027/vol2-iss1-citizen-science-recording-uk-national-marine-week-2026.pdf",
+      "resolverUrl": "https://www.marinenotesjournal.com/doi/MNJ-2026-008",
+      "volume": "2",
+      "issue": "1",
+      "abstract": "National Marine Week in the United Kingdom took place from 25 July to 9 August 2026. We analysed an iNaturalist export to characterise recording activity, taxonomic coverage and limitations for marine monitoring. Of 10,382 unique observation IDs, 10,375 fell within the event dates and 10,203 met the eligibility criteria (non-captive Research Grade or Needs ID records). These represented 1,868 observer accounts and 619 distinct recorded species names. A conservative taxonomic subset comprising Anthozoa, Scyphozoa, Echinodermata and Ctenophora contained 996 records from 377 accounts and 62 recorded species names; 809 records (81.2%) were Research Grade, representing 48 species names. The broad export included freshwater and terrestrial taxa, and the subset excluded numerous other marine taxa. Neither total represents a comprehensive marine inventory. The absence of documented standardised effort, habitat classification, detection histories and a reference community precludes estimation of abundance, population trends or biodiversity intactness. The dataset provides a descriptive reference for future reporting, while illustrating the importance of explicit taxonomic and geographic filters, identification review, effort metadata and responsible data sharing.",
+      "pages": "26-32",
+      "supplementaryFiles": [
+        {
+          "name": "1796073069371-daily_summary.csv",
+          "url": "/manuscripts/2027/supplementary/MNJ-2026-008-1-1796073069371-daily_summary.csv"
+        },
+        {
+          "name": "1796073069710-Figure_1_daily_observations.png",
+          "url": "/manuscripts/2027/supplementary/MNJ-2026-008-2-1796073069710-Figure_1_daily_observations.png"
+        },
+        {
+          "name": "1796073070428-Figure_2_group_quality.png",
+          "url": "/manuscripts/2027/supplementary/MNJ-2026-008-3-1796073070428-Figure_2_group_quality.png"
+        },
+        {
+          "name": "1796073071036-marine_group_summary.csv",
+          "url": "/manuscripts/2027/supplementary/MNJ-2026-008-4-1796073071036-marine_group_summary.csv"
+        }
+      ]
+    }
+  ],
+  "nextSequence": 9
+}

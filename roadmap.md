@@ -18,3 +18,8 @@
 - [x] Fix submission category validation during publishing, including hyphenated submission keys.
 - [x] Replace the editor's manual PDF-path step with volume/issue selection and final PDF upload; use selected-volume folders across upload screens.
 - [x] Run 10 regression tests and verify the dialog, PDF selection, invalid-file recovery, and live category validation with an editor session; no real article published during testing.
+
+# Missing archive publication
+- [x] Diagnose and correct the National Marine Week article ID collision without changing the coral publication.
+- [x] Commit the new publication and its files to the Volume 2 archive, verify public views and downloads.
+- [x] Prevent reuse of committed publication IDs across all publishing entry points and run regression tests.

@@ -115,7 +115,13 @@
       "doi": "MNJ-2026-007",
       "title": "Opportunistic Relocation of Massive Coral Colonies in the Arabian Gulf: Survival Outcomes from a Coastal Development Mitigation Case Report",
       "authors": "Diego Lozano-Cortés, Riaan van der Merwe, Ali Alshafie, Karuppasamy Manikandan, Sudhanshu Dixit",
-      "orcidIds": ["0000-0002-7046-7955", "0000-0001-9035-562X", "", "0000-0003-4975-3938", "0000-0003-0056-1409"],
+      "orcidIds": [
+        "0000-0002-7046-7955",
+        "0000-0001-9035-562X",
+        "",
+        "0000-0003-4975-3938",
+        "0000-0003-0056-1409"
+      ],
       "type": "Case Report",
       "publicationDate": "2026-10-21",
       "pdfUrl": "/manuscripts/2027/vol2-iss1-opportunistic-relocation-of-massive-coral-colonies-arabian-gulf.pdf",
@@ -134,7 +140,42 @@
           "url": "/manuscripts/2027/supplementary/MNJ-2026-007-Supplementary-Table-S2.pdf"
         }
       ]
+    },
+    {
+      "id": 8,
+      "doi": "MNJ-2026-008",
+      "title": "Citizen-science recording during UK National Marine Week 2026: a descriptive analysis of an iNaturalist export",
+      "authors": "Christos Taklis, Oliver Taylor",
+      "orcidIds": [
+        "0000-0001-9181-0292"
+      ],
+      "type": "Short Communication",
+      "publicationDate": "2026-11-30",
+      "pdfUrl": "/manuscripts/2027/vol2-iss1-citizen-science-recording-uk-national-marine-week-2026.pdf",
+      "resolverUrl": "https://www.marinenotesjournal.com/doi/MNJ-2026-008",
+      "volume": "2",
+      "issue": "1",
+      "abstract": "National Marine Week in the United Kingdom took place from 25 July to 9 August 2026. We analysed an iNaturalist export to characterise recording activity, taxonomic coverage and limitations for marine monitoring. Of 10,382 unique observation IDs, 10,375 fell within the event dates and 10,203 met the eligibility criteria (non-captive Research Grade or Needs ID records). These represented 1,868 observer accounts and 619 distinct recorded species names. A conservative taxonomic subset comprising Anthozoa, Scyphozoa, Echinodermata and Ctenophora contained 996 records from 377 accounts and 62 recorded species names; 809 records (81.2%) were Research Grade, representing 48 species names. The broad export included freshwater and terrestrial taxa, and the subset excluded numerous other marine taxa. Neither total represents a comprehensive marine inventory. The absence of documented standardised effort, habitat classification, detection histories and a reference community precludes estimation of abundance, population trends or biodiversity intactness. The dataset provides a descriptive reference for future reporting, while illustrating the importance of explicit taxonomic and geographic filters, identification review, effort metadata and responsible data sharing.",
+      "pages": "26-32",
+      "supplementaryFiles": [
+        {
+          "name": "1796073069371-daily_summary.csv",
+          "url": "/manuscripts/2027/supplementary/MNJ-2026-008-1-1796073069371-daily_summary.csv"
+        },
+        {
+          "name": "1796073069710-Figure_1_daily_observations.png",
+          "url": "/manuscripts/2027/supplementary/MNJ-2026-008-2-1796073069710-Figure_1_daily_observations.png"
+        },
+        {
+          "name": "1796073070428-Figure_2_group_quality.png",
+          "url": "/manuscripts/2027/supplementary/MNJ-2026-008-3-1796073070428-Figure_2_group_quality.png"
+        },
+        {
+          "name": "1796073071036-marine_group_summary.csv",
+          "url": "/manuscripts/2027/supplementary/MNJ-2026-008-4-1796073071036-marine_group_summary.csv"
+        }
+      ]
     }
   ],
-  "nextSequence": 8
+  "nextSequence": 9
 }

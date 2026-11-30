@@ -2,6 +2,9 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { timingSafeEqual } from "https://deno.land/std@0.224.0/crypto/timing_safe_equal.ts";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { normalizeArticleType } from "../_shared/articleType.ts";
+import { nextArticleId } from "../_shared/articleIds.ts";
+import publicArticles from "../_shared/publicArticles.json" with { type: "json" };
+import { volumeYear } from "../_shared/volumeYear.ts";
 
 function stripHtml(str: string): string {
   return str.replace(/<[^>]*>/g, "").trim();
@@ -101,6 +104,24 @@ function mapDbError(error: any): { message: string; status: number } {
   return { message: "Unable to process request", status: 500 };
 }
 
+// Publish only files explicitly attached to the article, never the private submission folder.
+async function archiveSupplementaryFiles(client: ReturnType<typeof createClient>, clean: ReturnType<typeof sanitizeArticle>) {
+  const origin = new URL(Deno.env.get("SUPABASE_URL") || "").origin;
+  return await Promise.all(clean.supplementaryFiles.map(async (file: { name: string; url: string }, index: number) => {
+    const url = new URL(file.url, origin);
+    const prefix = "/storage/v1/object/public/manuscript-submissions/";
+    if (url.origin !== origin || !url.pathname.startsWith(prefix)) return file;
+    const path = decodeURIComponent(url.pathname.slice(prefix.length));
+    const { data, error } = await client.storage.from("manuscript-submissions").download(path);
+    if (error || !data) throw new Error("Could not copy a supplementary file for publication.");
+    const name = (path.split("/").pop() || `file-${index + 1}`).replace(/[^\w.-]/g, "-");
+    const destination = `${volumeYear(clean.volume)}/supplementary/${clean.doi}-${index + 1}-${name}`;
+    const uploaded = await client.storage.from("manuscripts").upload(destination, data, { contentType: data.type || "application/octet-stream", upsert: true });
+    if (uploaded.error) throw new Error("Could not publish a supplementary file.");
+    return { name: file.name, url: client.storage.from("manuscripts").getPublicUrl(destination).data.publicUrl };
+  }));
+}
+
 function errorResponse(msg: string, status: number) {
   return new Response(JSON.stringify({ error: msg }), {
     status,
@@ -121,25 +142,20 @@ Deno.serve(async (req) => {
       return errorResponse("Invalid passcode", 401);
     }
 
-    const supabase = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
-    );
+    const backendUrl = Deno.env.get("SUPABASE_URL");
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!backendUrl || !serviceKey) return errorResponse("Publication service is unavailable", 500);
+    const supabase = createClient(backendUrl, serviceKey);
 
     if (action === "get-next-doi") {
-      const { data: articles } = await supabase
+      const { data: articles, error } = await supabase
         .from("articles")
-        .select("doi")
-        .order("id", { ascending: false })
-        .limit(1);
-
-      const year = new Date().getFullYear();
-      let nextNum = 4;
-      if (articles && articles.length > 0) {
-        const match = articles[0].doi.match(/MNJ-\d+-(\d+)/);
-        if (match) nextNum = parseInt(match[1]) + 1;
-      }
-      const doi = `MNJ-${year}-${nextNum.toString().padStart(3, "0")}`;
+        .select("doi");
+      if (error) return errorResponse("Could not check existing article IDs", 500);
+      const { doi, nextNum } = nextArticleId([
+        ...publicArticles.articles.map(a => a.doi),
+        ...(articles || []).map(a => a.doi),
+      ], new Date().getFullYear());
       return new Response(JSON.stringify({ doi, nextNum }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -191,54 +207,13 @@ Deno.serve(async (req) => {
         return errorResponse(mapped.message, mapped.status);
       }
 
-      const staticArticles = [
-        {
-          id: -1, doi: "MNJ-2026-001",
-          title: "Unusual 2025 interactions of Iberian Orcinus orca with sailing vessels: behaviour patterns and conservation responses",
-          authors: "Dr. Maria Fernanda Silva", orcid_ids: [], type: "Conservation News",
-          publication_date: "2026-01-01",
-          pdf_url: "/manuscripts/2026/vol1-iss1-Unusual-2025-interactions-of-Iberian-Orcinus-orca-with-sailing-vessels-behaviour-patterns-and-conservation-responses.pdf",
-          volume: "1", issue: "1",
-          abstract: "During 2025, the Iberian killer whale (Orcinus orca) population exhibited an ongoing pattern of interactions with sailing boats...",
-          pages: "1-5",
-          is_static: true,
-        },
-        {
-          id: -2, doi: "MNJ-2026-002",
-          title: "The Environmental Risks of a Floating LNG Terminal in the Pagasetic Gulf",
-          authors: "Christos Taklis", orcid_ids: [], type: "Technical Report / Risk Assessment",
-          publication_date: "2026-01-01",
-          pdf_url: "/manuscripts/2026/vol1-iss1-The-Environmental-Risks-of-a-Floating-LNG-Terminal-in-the-Pagasetic-Gulf.pdf",
-          volume: "1", issue: "1",
-          abstract: "This report assesses the environmental risks associated with the proposed floating liquefied natural gas terminal in the Pagasetic Gulf...",
-          pages: "6-17",
-          is_static: true,
-        },
-        {
-          id: -3, doi: "MNJ-2026-003",
-          title: "Juvenile Humpback Whale Recorded in the Pagasetic Gulf, Greece",
-          authors: "Christos Taklis", orcid_ids: ["0000-0001-9181-0292"], type: "Conservation News",
-          publication_date: "2026-02-12",
-          pdf_url: "/manuscripts/2026/vol1-iss1-Juvenile-Humpback-Whale-Recorded-in-the-Pagasetic-Gulf-Greece.pdf",
-          volume: "1", issue: "1",
-          abstract: "On 24 January 2026, multiple independent reports confirmed the presence of a juvenile humpback whale...",
-          pages: "18-20",
-          is_static: true,
-        },
-        
-        {
-          id: -4, doi: "MNJ-2026-004",
-          title: "Nudibranch Diversity of South-East Pelion, Greece: An Eight-Year Citizen Science and Field Research Record (2017–2025)",
-          authors: "Christos Taklis", orcid_ids: ["0000-0001-9181-0292"], type: "Observational Reports",
-          publication_date: "2026-04-13",
-          pdf_url: "/manuscripts/2026/vol1-iss1-nudibranch-diversity-of-south-east-pelion-greece-an-eight-year-citizen-science-and-field-research-record-2017-2025.pdf",
-          volume: "1", issue: "1",
-          abstract: "We report 152 georeferenced observations of nudibranch molluscs (Gastropoda: Nudibranchia) recorded in the shallow...",
-          pages: "21-33",
-          is_static: true,
-        },
-      ];
-
+      const staticArticles = publicArticles.articles.map(a => ({
+        id: -a.id, doi: a.doi, title: a.title, authors: a.authors,
+        orcid_ids: a.orcidIds, type: a.type, publication_date: a.publicationDate,
+        pdf_url: a.pdfUrl, resolver_url: a.resolverUrl, volume: a.volume,
+        issue: a.issue, abstract: a.abstract, pages: a.pages,
+        supplementary_files: "supplementaryFiles" in a ? a.supplementaryFiles : [], is_static: true,
+      }));
       const dbDois = new Set((data || []).map((a: any) => a.doi));
       const merged = [
         ...staticArticles.filter((s) => !dbDois.has(s.doi)),
@@ -254,6 +229,10 @@ Deno.serve(async (req) => {
       const validation = validateArticle(article, true);
       if (!validation.valid) return errorResponse(validation.error || "Invalid article data", 400);
       const clean = sanitizeArticle(article);
+      if (publicArticles.articles.some(a => a.doi === clean.doi)) {
+        return errorResponse("This article ID is already published. Generate a new article ID before publishing.", 409);
+      }
+      clean.supplementaryFiles = await archiveSupplementaryFiles(supabase, clean);
 
       const { data, error } = await supabase.from("articles").insert({
         doi: clean.doi,
@@ -292,6 +271,11 @@ Deno.serve(async (req) => {
       const validation = validateArticle(article, false);
       if (!validation.valid) return errorResponse(validation.error || "Invalid article data", 400);
       const clean = sanitizeArticle(article);
+      // Use the saved ID, not an editor-supplied identifier, for supplementary paths.
+      const { data: existing, error: lookupError } = await supabase.from("articles").select("doi").eq("id", article.id).maybeSingle();
+      if (lookupError || !existing) return errorResponse("Article not found", 404);
+      clean.doi = existing.doi;
+      if (article.supplementaryFiles != null) clean.supplementaryFiles = await archiveSupplementaryFiles(supabase, clean);
 
       const updatePayload: any = {
         title: clean.title,

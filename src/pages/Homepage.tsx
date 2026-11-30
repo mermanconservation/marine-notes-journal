@@ -5,6 +5,7 @@ import { Helmet } from "react-helmet-async";
 import { FileText, Users, Globe, BookOpen, ArrowRight } from "lucide-react";
 import heroImage from "@/assets/hero-ocean.jpg";
 import { useArticles } from "@/hooks/useArticles";
+import { volumeYear } from "@/utils/volumeYear";
 
 const Homepage = () => {
   const { articles } = useArticles();
@@ -39,7 +40,7 @@ const Homepage = () => {
       doi: article.doi,
       title: article.title,
       authors: article.authors,
-      issue: `Volume ${article.volume}, Issue ${article.issue} (${new Date(article.publicationDate).getFullYear()})`
+      issue: `Volume ${article.volume}, Issue ${article.issue} (${volumeYear(article.volume)})`
     }));
 
   return (

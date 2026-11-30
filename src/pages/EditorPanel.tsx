@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -38,6 +39,7 @@ interface DbArticle {
 }
 
 const EditorPanel = () => {
+  const queryClient = useQueryClient();
   const [passcode, setPasscode] = useState("");
   const [authenticated, setAuthenticated] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -300,6 +302,7 @@ const EditorPanel = () => {
           toast({ title: "Publish failed", description: publishRes.error, variant: "destructive" });
         } else {
           toast({ title: "Published!", description: `Article ${suggestedDoi} is now live.` });
+          await queryClient.invalidateQueries({ queryKey: ["db-articles"] });
           await resetToNew();
           await loadArticles();
         }

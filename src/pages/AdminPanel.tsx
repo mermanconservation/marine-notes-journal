@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { formatDate, formatDateTime } from "@/lib/utils";
 import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -56,6 +57,7 @@ interface SubmissionStats {
 }
 
 const AdminPanel = () => {
+  const queryClient = useQueryClient();
   const { user, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -580,6 +582,7 @@ const AdminPanel = () => {
         },
       });
       previewData.pdfUrl = pdfUrl;
+      await queryClient.invalidateQueries({ queryKey: ["db-articles"] });
 
 
       // Send confirmation email if enabled

@@ -12,7 +12,10 @@ interface SitemapEntry {
   priority?: string;
 }
 
-const articles = JSON.parse(readFileSync(resolve("src/data/articles.json"), "utf-8")).articles as Array<{
+const publicCatalog = JSON.parse(readFileSync(resolve("src/data/articles.json"), "utf-8"));
+// Edge deployments only package files under supabase/functions.
+writeFileSync(resolve("supabase/functions/_shared/publicArticles.json"), JSON.stringify(publicCatalog, null, 2) + "\n");
+const articles = publicCatalog.articles as Array<{
   doi: string;
   publicationDate?: string;
 }>;

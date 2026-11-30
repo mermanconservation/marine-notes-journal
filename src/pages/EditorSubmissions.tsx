@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { PipelineProgress } from "@/components/PipelineProgress";
 import { formatDate, formatDateTime } from "@/lib/utils";
 import { useNavigate, Link } from "react-router-dom";
@@ -80,6 +81,7 @@ interface Review {
 }
 
 const EditorSubmissions = () => {
+  const queryClient = useQueryClient();
   const { user, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -596,6 +598,7 @@ const EditorSubmissions = () => {
         },
       });
       toast({ title: "Published!", description: `Volume ${target.volume}, Issue ${target.issue} · ${doi}` });
+      await queryClient.invalidateQueries({ queryKey: ["db-articles"] });
       setShowPublishModal(false);
       setFinalPdfFile(null);
       await loadSubmissions();

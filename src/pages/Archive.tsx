@@ -10,6 +10,7 @@ import { useArticles } from "@/hooks/useArticles";
 import { useIssues } from "@/hooks/useIssues";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { volumeYear } from "@/utils/volumeYear";
 
 
 const Archive = () => {
@@ -55,7 +56,7 @@ const Archive = () => {
     };
 
     articles.forEach(article => {
-      const pubYear = new Date(article.publicationDate).getFullYear();
+      const pubYear = volumeYear(article.volume);
       const vol = ensureVolume(article.volume, pubYear);
       const issueKey = article.issue;
 

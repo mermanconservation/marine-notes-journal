@@ -13,3 +13,8 @@
 
 # Editor publication emails
 - [ ] Send the editor a publication notice with the article link and supplementary file links; blocked pending sender-domain setup.
+
+# PDF publication
+- [x] Fix submission category validation during publishing, including hyphenated submission keys.
+- [x] Replace the editor's manual PDF-path step with volume/issue selection and final PDF upload; use selected-volume folders across upload screens.
+- [x] Run 10 regression tests and verify the dialog, PDF selection, invalid-file recovery, and live category validation with an editor session; no real article published during testing.

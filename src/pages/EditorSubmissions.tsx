@@ -24,6 +24,9 @@ import { supabase as supabaseClient } from "@/integrations/supabase/client";
 import { AiReviewNote, isAiReviewComment } from "@/components/AiReviewNote";
 import ManuscriptFormatter from "@/components/ManuscriptFormatter";
 import { volumeYear } from "@/utils/volumeYear";
+import { useIssues } from "@/hooks/useIssues";
+import { normalizeArticleType } from "../../supabase/functions/_shared/articleType";
+import { publicationPdfPath } from "@/utils/publicationPdfPath";
 
 const STATUS_OPTIONS = [
   { value: "pending", label: "Pending", color: "bg-yellow-100 text-yellow-800" },
@@ -100,9 +103,9 @@ const EditorSubmissions = () => {
   const [publishLoading, setPublishLoading] = useState(false);
   const [showPublishModal, setShowPublishModal] = useState(false);
   const [publishData, setPublishData] = useState<any>(null);
-  const [finalPdfFile, setFinalPdfFile] = useState<File | null>(null); // kept for potential future use
-  const [finalPdfUploading, setFinalPdfUploading] = useState(false); // kept for potential future use
-  const [finalPdfUrl, setFinalPdfUrl] = useState<string | null>(null);
+  const [finalPdfFile, setFinalPdfFile] = useState<File | null>(null);
+  const issues = useIssues();
+  const openIssues = issues.filter(issue => issue.status === "open");
   const [deleteLoading, setDeleteLoading] = useState(false);
   const [deleteConfirmTitle, setDeleteConfirmTitle] = useState("");
   const [showFormatter, setShowFormatter] = useState(false);
@@ -541,51 +544,66 @@ const EditorSubmissions = () => {
     setActionLoading(false);
   };
 
-  const publishArticle = async (finalPdfUrl?: string) => {
-    if (!publishData) return;
+  const publishArticle = async () => {
+    if (!publishData || !selectedSub || !finalPdfFile) return;
+    const target = openIssues.find(i => i.volume === publishData.volume && i.issue === publishData.issue);
+    if (!target) {
+      toast({ title: "Select an open issue", description: "Choose the volume and issue for this PDF.", variant: "destructive" });
+      return;
+    }
+    const type = normalizeArticleType(selectedSub.manuscript_type);
+    if (!type) {
+      toast({ title: "Invalid manuscript type", description: "Select a valid manuscript category before publishing.", variant: "destructive" });
+      return;
+    }
     setPublishLoading(true);
     try {
-      const passcode = prompt("Enter editor passcode to publish:");
-      if (!passcode) { setPublishLoading(false); return; }
-      
-      const pdfUrl = finalPdfUrl || publishData.pdfUrl;
-      
-      const response = await fetch(
-        `https://${import.meta.env.VITE_SUPABASE_PROJECT_ID}.supabase.co/functions/v1/publish-article`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            passcode,
-            action: "publish",
-            article: {
-              doi: publishData.doi,
-              title: publishData.title,
-              authors: publishData.authors,
-              abstract: publishData.abstract,
-              type: publishData.type,
-              volume: publishData.volume,
-              issue: publishData.issue,
-              publicationDate: publishData.publicationDate,
-              orcidIds: publishData.orcid_ids || [],
-              pdfUrl,
-              externalDoi: publishData.externalDoi || null,
-              supplementaryFiles: publishData.supplementaryFiles || [],
-            },
-          }),
+      const passcode = sessionStorage.getItem("editorPasscode") || prompt("Enter editor passcode to publish:");
+      if (!passcode) return;
+      const invoke = async (body: Record<string, unknown>) => {
+        const { data, error } = await supabase.functions.invoke("publish-article", { body: { ...body, passcode } });
+        if (error) {
+          const details = await error.context?.json?.().catch(() => null);
+          throw new Error(details?.error || error.message);
         }
-      );
-      const result = await response.json();
-      if (!response.ok || result.error) throw new Error(result.error || "Publish failed");
-      
-      toast({ title: "Published!", description: `Article published with Article ID: ${publishData.doi}` });
+        if (data?.error) throw new Error(data.error);
+        if (!data) throw new Error("Publishing returned no result. Please try again.");
+        sessionStorage.setItem("editorPasscode", passcode);
+        return data;
+      };
+      // Preserve the final PDF exactly as supplied by the editor.
+      const bytes = new Uint8Array(await finalPdfFile.arrayBuffer());
+      if (bytes.length > 50 * 1024 * 1024) throw new Error("The PDF must be smaller than 50 MB.");
+      if (new TextDecoder().decode(bytes.slice(0, 5)) !== "%PDF-") throw new Error("Please choose a valid PDF file.");
+      const { doi } = await invoke({ action: "get-next-doi" });
+      if (!doi) throw new Error("Could not generate the article ID.");
+      let binary = "";
+      for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+      const fileName = publicationPdfPath(target.volume, target.issue, doi, publishData.title);
+      const upload = await invoke({ action: "upload-pdf", article: { fileName, fileData: btoa(binary) } });
+      if (!upload.url) throw new Error("PDF upload returned no link.");
+      await invoke({
+        action: "publish",
+        article: {
+          doi, title: publishData.title, authors: publishData.authors,
+          abstract: publishData.abstract, type,
+          volume: target.volume, issue: target.issue,
+          publicationDate: publishData.publicationDate,
+          orcidIds: publishData.orcid_ids || [], pdfUrl: upload.url,
+          externalDoi: publishData.externalDoi || null,
+          pages: publishData.pages || null,
+          supplementaryFiles: publishData.supplementaryFiles || [],
+        },
+      });
+      toast({ title: "Published!", description: `Volume ${target.volume}, Issue ${target.issue} · ${doi}` });
+      setShowPublishModal(false);
+      setFinalPdfFile(null);
       await loadSubmissions();
-      const updated = (await supabase.from("manuscript_submissions").select("*").eq("id", selectedSub!.id).single()).data;
-      if (updated) setSelectedSub(updated as Submission);
     } catch (err: any) {
       toast({ title: "Publish failed", description: err.message, variant: "destructive" });
+    } finally {
+      setPublishLoading(false);
     }
-    setPublishLoading(false);
   };
 
   const downloadFile = async (path: string, userId?: string | null, submission?: Submission) => {
@@ -1403,31 +1421,21 @@ const EditorSubmissions = () => {
                               <Button
                                 onClick={() => {
                                   const meta = selectedSub.pipeline_results.prepared_metadata;
-                                  const pdfUrl = selectedSub.file_paths?.[0]
-                                    ? supabase.storage.from("manuscript-submissions").getPublicUrl(selectedSub.file_paths[0]).data.publicUrl
-                                    : null;
-                                  
-                                  // Count existing articles in this volume/issue for page continuation
-                                  const volArticles = submissions.filter(s => 
-                                    s.pipeline_results?.prepared_metadata?.volume === meta.volume &&
-                                    s.pipeline_results?.prepared_metadata?.issue === meta.issue &&
-                                    s.status === 'accepted'
-                                  );
-
-                                   const supplementaryFiles = ((selectedSub as any).supplementary_paths || []).map((p: string) => ({
+                                  const supplementaryFiles = ((selectedSub as any).supplementary_paths || []).map((p: string) => ({
                                     name: p.split("/").pop() || "supplementary-file",
                                     url: supabase.storage.from("manuscript-submissions").getPublicUrl(p).data.publicUrl,
                                   }));
-
-                                   setPublishData({
+                                  // Every PDF requires an explicit destination, never the AI's suggested volume.
+                                  setFinalPdfFile(null);
+                                  setPublishData({
                                     ...meta,
-                                    pdfUrl,
+                                    title: selectedSub.title,
+                                    authors: selectedSub.all_authors || selectedSub.corresponding_author_name,
+                                    abstract: selectedSub.abstract,
+                                    type: normalizeArticleType(selectedSub.manuscript_type),
+                                    volume: "", issue: "", pages: "",
                                     supplementaryFiles,
-                                    submittedDate: selectedSub.created_at,
-                                    acceptedDate: selectedSub.decision_date || new Date().toISOString(),
-                                    approvedDate: new Date().toISOString(),
-                                    publicationDate: meta.publication_date || new Date().toISOString().split("T")[0],
-                                    articleNumber: volArticles.length + 1,
+                                    publicationDate: new Date().toISOString().split("T")[0],
                                   });
                                   setShowPublishModal(true);
                                 }}
@@ -1640,207 +1648,50 @@ const EditorSubmissions = () => {
         </div>
 
         {/* Publish Modal */}
-        <Dialog open={showPublishModal} onOpenChange={setShowPublishModal}>
-          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-            <DialogHeader>
-              <DialogTitle>📋 Publish Article — Generate Banner & Data</DialogTitle>
-            </DialogHeader>
+        <Dialog open={showPublishModal} onOpenChange={open => { if (!publishLoading) setShowPublishModal(open); }}>
+          <DialogContent className="max-w-xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader><DialogTitle>Publish final PDF</DialogTitle></DialogHeader>
             {publishData && (
               <div className="space-y-5">
-                {/* Article Info */}
-                <div className="space-y-2">
-                  <h3 className="font-semibold text-sm">Article Information</h3>
-                  <div className="grid grid-cols-2 gap-2 text-sm bg-muted p-3 rounded-md">
-                    <div><span className="text-muted-foreground">Title:</span> {publishData.title}</div>
-                    <div><span className="text-muted-foreground">Authors:</span> {publishData.authors}</div>
-                    <div><span className="text-muted-foreground">Article ID:</span> {publishData.doi}</div>
-                    <div><span className="text-muted-foreground">Type:</span> {publishData.type}</div>
-                    <div><span className="text-muted-foreground">Volume:</span> {publishData.volume}</div>
-                    <div><span className="text-muted-foreground">Issue:</span> {publishData.issue}</div>
-                  </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold break-words">{publishData.title}</h3>
+                  <p className="text-sm text-muted-foreground break-words">{publishData.authors}</p>
+                  <Badge variant="secondary">{publishData.type}</Badge>
                 </div>
-
-                {/* Optional External DOI */}
-                <div className="space-y-2">
-                  <h3 className="font-semibold text-sm">DOI (optional)</h3>
-                  <p className="text-xs text-muted-foreground">If this article has a registered DOI, enter it here (e.g., 10.1234/example).</p>
-                  <Input
-                    placeholder="e.g., 10.1234/example.2026"
-                    value={publishData.externalDoi || ""}
-                    onChange={(e) => setPublishData({ ...publishData, externalDoi: e.target.value })}
-                  />
-                </div>
-
-                {/* Dates */}
-                <div className="space-y-2">
-                  <h3 className="font-semibold text-sm">Key Dates</h3>
-                  <div className="grid grid-cols-3 gap-3">
-                    <div className="p-3 rounded-md border border-border bg-card text-center">
-                      <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Submitted</p>
-                      <p className="text-sm font-medium mt-1">{formatDate(publishData.submittedDate)}</p>
-                    </div>
-                    <div className="p-3 rounded-md border border-border bg-card text-center">
-                      <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Accepted</p>
-                      <p className="text-sm font-medium mt-1">{formatDate(publishData.acceptedDate)}</p>
-                    </div>
-                    <div className="p-3 rounded-md border border-border bg-card text-center">
-                      <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Published</p>
-                      <p className="text-sm font-medium mt-1">{publishData.publicationDate}</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Banner Code for PDF Publishing App */}
-                <div className="space-y-2">
-                  <h3 className="font-semibold text-sm">Banner Data (for PDF Publishing Editor)</h3>
-                  <div className="relative">
-                    <pre className="bg-muted p-3 rounded-md text-xs overflow-x-auto whitespace-pre-wrap border border-border font-mono">
-{`Marine Notes Journal
-Vol. ${publishData.volume}, Issue ${publishData.issue}, ${new Date(publishData.publicationDate).getFullYear()}
-Article ID: ${publishData.doi}${publishData.externalDoi ? `\nDOI: ${publishData.externalDoi}` : ''}
-${publishData.type}
-
-Submitted: ${formatDate(publishData.submittedDate)}
-Accepted: ${formatDate(publishData.acceptedDate)}
-Published: ${publishData.publicationDate}`}
-                    </pre>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="absolute top-2 right-2"
-                      onClick={() => {
-                        navigator.clipboard.writeText(`Marine Notes Journal\nVol. ${publishData.volume}, Issue ${publishData.issue}, ${new Date(publishData.publicationDate).getFullYear()}\nArticle ID: ${publishData.doi}${publishData.externalDoi ? `\nDOI: ${publishData.externalDoi}` : ''}\n${publishData.type}\n\nSubmitted: ${formatDate(publishData.submittedDate)}\nAccepted: ${formatDate(publishData.acceptedDate)}\nPublished: ${publishData.publicationDate}`);
-                        toast({ title: "Copied!", description: "Banner data copied to clipboard." });
-                      }}
-                    >
-                      <Copy className="h-3 w-3" />
-                    </Button>
-                  </div>
-                </div>
-
-                {/* Footer Code */}
-                <div className="space-y-2">
-                  <h3 className="font-semibold text-sm">Footer Code</h3>
-                  <div className="relative">
-                    <pre className="bg-muted p-3 rounded-md text-xs overflow-x-auto whitespace-pre-wrap border border-border font-mono">
-{`© ${new Date(publishData.publicationDate).getFullYear()} Marine Notes Journal. All rights reserved.
-${publishData.authors}. "${publishData.title}." Marine Notes Journal, Vol. ${publishData.volume}, Issue ${publishData.issue}, ${publishData.publicationDate}. ${publishData.externalDoi ? `DOI: ${publishData.externalDoi}` : `Article ID: ${publishData.doi}`}
-This is an open access article under the CC BY 4.0 license.
-Pages: ${publishData.articleNumber}`}
-                    </pre>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="absolute top-2 right-2"
-                      onClick={() => {
-                        navigator.clipboard.writeText(`© ${new Date(publishData.publicationDate).getFullYear()} Marine Notes Journal. All rights reserved.\n${publishData.authors}. "${publishData.title}." Marine Notes Journal, Vol. ${publishData.volume}, Issue ${publishData.issue}, ${publishData.publicationDate}. ${publishData.externalDoi ? `DOI: ${publishData.externalDoi}` : `Article ID: ${publishData.doi}`}\nThis is an open access article under the CC BY 4.0 license.\nPages: ${publishData.articleNumber}`);
-                        toast({ title: "Copied!", description: "Footer code copied to clipboard." });
-                      }}
-                    >
-                      <Copy className="h-3 w-3" />
-                    </Button>
-                  </div>
-                </div>
-
-                {/* Download Original Manuscript */}
-                {selectedSub?.file_paths && selectedSub.file_paths.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <h3 className="font-semibold text-sm">Original Manuscript</h3>
-                    {selectedSub.file_paths.map((fp, i) => (
-                      <Button key={i} size="sm" variant="outline" onClick={() => downloadFile(fp, selectedSub.user_id, selectedSub)}>
-                        <Download className="h-4 w-4 mr-2" /> Download {fp.split("/").pop()}
-                      </Button>
-                    ))}
+                    <Label htmlFor="publication-volume">Volume *</Label>
+                    <Select value={publishData.volume} onValueChange={volume => setPublishData({ ...publishData, volume, issue: "" })} disabled={publishLoading}>
+                      <SelectTrigger id="publication-volume"><SelectValue placeholder="Choose volume" /></SelectTrigger>
+                      <SelectContent>
+                        {[...new Set(openIssues.map(i => i.volume))].sort((a, b) => Number(a) - Number(b)).map(volume => (
+                          <SelectItem key={volume} value={volume}>Volume {volume} · {volumeYear(volume)}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </div>
-                )}
-
-                {/* Link to external PDF publishing app */}
-                <div className="space-y-2">
-                  <h3 className="font-semibold text-sm">Open PDF Publishing Editor</h3>
-                  <a
-                    href="https://marine-journal-pdf-publishing.lovable.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Button variant="outline" className="w-full">
-                      <ExternalLink className="h-4 w-4 mr-2" /> Open PDF Publishing App
-                    </Button>
-                  </a>
-                  <p className="text-xs text-muted-foreground">
-                    Copy the banner data and footer code above, then use the PDF Publishing App to generate the final publication-ready PDF.
-                  </p>
+                  <div className="space-y-2">
+                    <Label htmlFor="publication-issue">Issue *</Label>
+                    <Select value={publishData.issue} onValueChange={issue => setPublishData({ ...publishData, issue })} disabled={!publishData.volume || publishLoading}>
+                      <SelectTrigger id="publication-issue"><SelectValue placeholder="Choose issue" /></SelectTrigger>
+                      <SelectContent>
+                        {openIssues.filter(i => i.volume === publishData.volume).map(i => <SelectItem key={i.id} value={i.issue}>Issue {i.issue}</SelectItem>)}
+                      </SelectContent>
+                    </Select>
+                  </div>
                 </div>
-
-                <Separator />
-
-                {/* PDF Path for GitHub */}
+                {openIssues.length === 0 && <p className="text-sm text-destructive">No open issues are available.</p>}
                 <div className="space-y-2">
-                  <h3 className="font-semibold text-sm">Publication PDF (GitHub)</h3>
-                  <p className="text-xs text-muted-foreground">
-                    The PDF path is auto-generated. Upload the finalized PDF to <code className="bg-muted px-1 rounded">public/manuscripts/{volumeYear(publishData.volume)}/</code> on GitHub.
-                  </p>
-                  {(() => {
-                    const year = volumeYear(publishData.volume);
-                    const safeName = publishData.title.replace(/[^a-zA-Z0-9\s-]/g, "").replace(/\s+/g, "-").substring(0, 80);
-                    const generatedPath = `/manuscripts/${year}/vol${publishData.volume}-iss${publishData.issue}-${safeName}.pdf`;
-                    return (
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2">
-                          <code className="text-xs bg-muted p-2 rounded flex-1 break-all">{generatedPath}</code>
-                          <Button size="sm" variant="outline" onClick={() => {
-                            navigator.clipboard.writeText(generatedPath);
-                            toast({ title: "Copied!", description: "PDF path copied to clipboard." });
-                          }}>
-                            <Copy className="h-3 w-3" />
-                          </Button>
-                        </div>
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          className="w-full"
-                          onClick={() => {
-                            setFinalPdfUrl(generatedPath);
-                            toast({ title: "Path set!", description: "PDF path set for publishing. Remember to upload the file to GitHub." });
-                          }}
-                        >
-                          <CheckCircle className="h-3 w-3 mr-1" /> Use this PDF path
-                        </Button>
-                      </div>
-                    );
-                  })()}
-                  {finalPdfUrl && (
-                    <p className="text-xs text-green-700">✅ PDF path set: {finalPdfUrl}</p>
-                  )}
+                  <Label htmlFor="publication-pdf">Final manuscript PDF *</Label>
+                  <Input id="publication-pdf" type="file" accept=".pdf,application/pdf" disabled={publishLoading} onChange={event => setFinalPdfFile(event.target.files?.[0] || null)} />
                 </div>
-
-                <Separator />
-
-                {/* Publish to database */}
                 <div className="space-y-2">
-                  <h3 className="font-semibold text-sm">Publish to Journal Database</h3>
-                  <p className="text-xs text-muted-foreground">
-                    {finalPdfUrl 
-                      ? "Final PDF is ready. Click below to register the article with the uploaded PDF."
-                      : "You can publish now with the original manuscript, or upload the final PDF first."
-                    }
-                  </p>
-                  <Button
-                    onClick={async () => {
-                      await publishArticle(finalPdfUrl || undefined);
-                      setShowPublishModal(false);
-                      setFinalPdfFile(null);
-                      setFinalPdfUrl(null);
-                    }}
-                    disabled={publishLoading}
-                    className="w-full"
-                  >
-                    {publishLoading ? (
-                      <><Loader2 className="h-4 w-4 animate-spin mr-2" /> Publishing...</>
-                    ) : (
-                      <><Send className="h-4 w-4 mr-2" /> Confirm & Publish to Database</>
-                    )}
-                  </Button>
+                  <Label htmlFor="publication-pages">Pages (optional)</Label>
+                  <Input id="publication-pages" value={publishData.pages || ""} onChange={event => setPublishData({ ...publishData, pages: event.target.value })} placeholder="e.g. 1-10" disabled={publishLoading} />
                 </div>
+                <Button onClick={publishArticle} disabled={publishLoading || !finalPdfFile || !publishData.volume || !publishData.issue} className="w-full">
+                  {publishLoading ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Publishing…</> : <><Upload className="h-4 w-4 mr-2" />Upload & Publish PDF</>}
+                </Button>
               </div>
             )}
           </DialogContent>

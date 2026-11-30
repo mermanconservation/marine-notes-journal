@@ -20,6 +20,8 @@ import {
 import { stampPdf, buildCitation } from "@/utils/stampPdf";
 import pdfBanner from "@/assets/pdf-banner.png";
 import { volumeYear } from "@/utils/volumeYear";
+import { normalizeArticleType } from "../../supabase/functions/_shared/articleType";
+import { publicationPdfPath } from "@/utils/publicationPdfPath";
 import { PUBLICATION_RECORDED_NOTE, recordedPublicationIds } from "@/utils/publicationTracking";
 
 
@@ -474,14 +476,8 @@ const AdminPanel = () => {
       if (!doi) throw new Error("Could not generate DOI");
 
       const orcids = submission.corresponding_author_orcid ? [submission.corresponding_author_orcid] : [];
-      const typeMap: Record<string, string> = {
-        research_article: "Research Article", review_article: "Review Article",
-        short_communication: "Short Communication", technical_report: "Technical Report / Risk Assessment",
-        conservation_news: "Conservation News", field_notes: "Field Notes",
-        observational_reports: "Observational Reports", case_study: "Case Study",
-        methodology: "Methodology Paper",
-      };
-      const articleType = typeMap[submission.manuscript_type] || submission.manuscript_type || "Research Article";
+      const articleType = normalizeArticleType(submission.manuscript_type);
+      if (!articleType) throw new Error("Choose a valid manuscript type before publishing.");
       const [tVol, tIss] = targetIssueKey.split("|");
 
       const draft = {
@@ -558,9 +554,7 @@ const AdminPanel = () => {
       for (let i = 0; i < arr.length; i++) binary += String.fromCharCode(arr[i]);
       const base64 = btoa(binary);
 
-      const year = volumeYear(previewData.volume);
-      const safeName = previewData.title.replace(/[^a-zA-Z0-9-]/g, "-").replace(/-+/g, "-").substring(0, 80);
-      const fileName = `${year}/${previewData.doi}-${safeName}.pdf`;
+      const fileName = publicationPdfPath(previewData.volume, previewData.issue, previewData.doi, previewData.title);
 
       const uploadData = await safeInvoke("publish-article", {
         passcode: previewData.code, action: "upload-pdf", article: { fileName, fileData: base64 },

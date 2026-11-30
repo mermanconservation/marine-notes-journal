@@ -1,24 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { timingSafeEqual } from "https://deno.land/std@0.224.0/crypto/timing_safe_equal.ts";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
-};
-
-const ARTICLE_TYPES = [
-  "Research Article",
-  "Review Article",
-  "Short Communication",
-  "Technical Report / Risk Assessment",
-  "Conservation News",
-  "Field Notes",
-  "Observational Reports",
-  "Case Study",
-  "Methodology Paper",
-  "Methodology",
-];
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { normalizeArticleType } from "../_shared/articleType.ts";
 
 function stripHtml(str: string): string {
   return str.replace(/<[^>]*>/g, "").trim();
@@ -47,9 +30,7 @@ function validateArticle(article: any, requireDoi: boolean): { valid: boolean; e
   if (typeof article.authors !== "string" || article.authors.length < 2 || article.authors.length > 1000) {
     return { valid: false, error: "Authors must be between 2 and 1000 characters" };
   }
-  const typeLower = (article.type || "").toLowerCase().trim();
-  const validType = ARTICLE_TYPES.some(t => t.toLowerCase() === typeLower);
-  if (typeof article.type !== "string" || !validType) {
+  if (!normalizeArticleType(article.type)) {
     return { valid: false, error: "Invalid article type" };
   }
   if (typeof article.abstract !== "string" || article.abstract.length < 10 || article.abstract.length > 10000) {
@@ -95,7 +76,7 @@ function sanitizeArticle(article: any) {
     title: stripHtml(article.title),
     authors: stripHtml(article.authors),
     abstract: stripHtml(article.abstract),
-    type: article.type,
+    type: normalizeArticleType(article.type),
     volume: article.volume,
     issue: article.issue,
     publicationDate: article.publicationDate,
@@ -271,7 +252,7 @@ Deno.serve(async (req) => {
 
     if (action === "publish") {
       const validation = validateArticle(article, true);
-      if (!validation.valid) return errorResponse(validation.error!, 400);
+      if (!validation.valid) return errorResponse(validation.error || "Invalid article data", 400);
       const clean = sanitizeArticle(article);
 
       const { data, error } = await supabase.from("articles").insert({
@@ -309,7 +290,7 @@ Deno.serve(async (req) => {
         return errorResponse("Static articles cannot be edited through the database", 400);
       }
       const validation = validateArticle(article, false);
-      if (!validation.valid) return errorResponse(validation.error!, 400);
+      if (!validation.valid) return errorResponse(validation.error || "Invalid article data", 400);
       const clean = sanitizeArticle(article);
 
       const updatePayload: any = {

@@ -3,3 +3,5 @@
 - Use the shared PipelineProgress view for authors and editors with quiet polling only for active reviews; progress must reflect saved work, never simulated elapsed-time percentages.
 - Use the shared volumeYear utility for manuscript folder paths and new volume/issue defaults, rather than upload or publication dates, so all editorial entry points use the same annual volume schedule.
 - Record manual publication acknowledgements through the admin-only atomic RPC and shared audit-note marker; retain the accepted decision and exclude acknowledged submissions from the admin publishing queue without creating duplicate articles.
+- Normalize submission categories with the shared edge-function articleType utility in both publishing entry points and server validation; submission keys and publication labels must not diverge.
+- Use publicationPdfPath for direct PDF publishing uploads so the editor's selected volume and issue determine the folder and filename, not today's year.

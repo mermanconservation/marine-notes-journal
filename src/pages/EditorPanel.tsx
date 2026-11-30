@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Lock, Upload, Check, Loader2, Pencil, Plus, BookOpen, Download } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { publicationPdfPath } from "@/utils/publicationPdfPath";
 
 const ARTICLE_TYPES = [
   "Research Article",
@@ -240,9 +241,7 @@ const EditorPanel = () => {
       reader.onload = () => resolve((reader.result as string).split(",")[1]);
       reader.readAsDataURL(pdfFile);
     });
-    const year = new Date().getFullYear();
-    const safeName = form.title.replace(/[^a-zA-Z0-9-]/g, "-").substring(0, 80);
-    const fileName = `${year}/${suggestedDoi}-${safeName}.pdf`;
+    const fileName = publicationPdfPath(form.volume, form.issue, suggestedDoi, form.title);
     const uploadRes = await callEdge({ passcode, action: "upload-pdf", article: { fileName, fileData: base64 } });
     if (uploadRes?.error) throw new Error(uploadRes.error);
     return uploadRes.url;

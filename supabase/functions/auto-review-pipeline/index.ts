@@ -696,7 +696,7 @@ Check for:
 Expected reference counts by type:
 - Research Articles / Review Articles: 20+ references expected
 - Technical Reports: 10+ references expected
-- Short Communications / Case Studies: 10+ references
+- Short Communications / Case Studies: 5+ references (do not flag a count of 5 or more as too low)
 - Observational Reports: 5+ references
 - Conservation News / Field Notes: fewer references acceptable
 

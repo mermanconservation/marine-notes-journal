@@ -97,6 +97,39 @@ async function runAICheck(
   };
 }
 
+const BROWSER_HEADERS = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", Accept: "text/html,application/xhtml+xml,application/pdf,*/*" };
+
+async function resolveNonCrossrefDoi(doi: string): Promise<{ found: boolean; unknown?: boolean; source?: string; title?: string }> {
+  let unknown = false;
+  try {
+    const r = await fetch(`https://api.datacite.org/dois/${encodeURIComponent(doi)}`, { signal: AbortSignal.timeout(10000) });
+    if (r.ok) { const j = await r.json(); return { found: true, source: "DataCite", title: j?.data?.attributes?.titles?.[0]?.title }; }
+    if (r.status !== 404) unknown = true;
+  } catch { unknown = true; }
+  try {
+    const r = await fetch(`https://doi.org/api/handles/${encodeURIComponent(doi)}`, { signal: AbortSignal.timeout(10000) });
+    if (r.ok) { const j = await r.json(); if (j?.responseCode === 1) return { found: true, source: "the DOI resolver" }; }
+    else if (r.status !== 404) unknown = true;
+  } catch { unknown = true; }
+  return { found: false, unknown };
+}
+
+export async function checkUrl(url: string): Promise<"ok" | "blocked" | "unknown" | string> {
+  let last: number | null = null;
+  for (const method of ["HEAD", "GET"]) {
+    try {
+      const r = await fetch(url, { method, redirect: "follow", headers: BROWSER_HEADERS, signal: AbortSignal.timeout(10000) });
+      try { await r.body?.cancel(); } catch { /* ignore */ }
+      if (r.ok || (r.status >= 300 && r.status < 400)) return "ok";
+      last = r.status;
+      if (r.status === 404 || r.status === 410) { if (method === "GET") return `HTTP ${r.status}`; continue; }
+    } catch { /* try next method */ }
+  }
+  if (last === null) return "unknown";
+  if ([401, 403, 405, 406, 429, 451].includes(last) || last >= 500) return last >= 500 ? "unknown" : "blocked";
+  return `HTTP ${last}`;
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -593,8 +626,17 @@ If no references section is found, return an empty array.`,
                 }
               }
             } else if (metaRes.status === 404) {
-              verificationResults.push(`❌ DOI ${cleanDoi} NOT FOUND — does not exist in Crossref (claimed: "${ref.title || "unknown"}")`);
-              failedCount++;
+              // Crossref only covers journal DOIs; datasets (Figshare, Zenodo, Dryad) are registered with DataCite.
+              const other = await resolveNonCrossrefDoi(cleanDoi);
+              if (other.found) {
+                verificationResults.push(`✅ DOI ${cleanDoi} verified via ${other.source}${other.title ? ` — "${other.title}"` : ""}`);
+                verifiedCount++;
+              } else if (other.unknown) {
+                verificationResults.push(`⚠️ DOI ${cleanDoi} could not be verified automatically (registry unavailable) — not evidence of fabrication`);
+              } else {
+                verificationResults.push(`❌ DOI ${cleanDoi} NOT FOUND in Crossref, DataCite or the DOI resolver (claimed: "${ref.title || "unknown"}")`);
+                failedCount++;
+              }
             } else {
               verificationResults.push(`⚠️ DOI ${cleanDoi} could not be verified (HTTP ${metaRes.status})`);
             }
@@ -605,21 +647,17 @@ If no references section is found, return an empty array.`,
       }
 
       if (ref.url && !ref.url.includes("doi.org")) {
-        try {
-          const urlRes = await fetch(ref.url, {
-            method: "HEAD",
-            redirect: "follow",
-            signal: AbortSignal.timeout(8000),
-          });
-          if (urlRes.ok || urlRes.status === 301 || urlRes.status === 302) {
-            verificationResults.push(`✅ URL reachable: ${ref.url}`);
-            verifiedCount++;
-          } else {
-            verificationResults.push(`❌ URL unreachable (HTTP ${urlRes.status}): ${ref.url}`);
-            failedCount++;
-          }
-        } catch {
-          verificationResults.push(`❌ URL unreachable: ${ref.url}`);
+        const status = await checkUrl(ref.url);
+        if (status === "ok") {
+          verificationResults.push(`✅ URL reachable: ${ref.url}`);
+          verifiedCount++;
+        } else if (status === "blocked") {
+          verificationResults.push(`ℹ️ URL exists but the website blocks automated checks (normal for many sites) — treat as valid: ${ref.url}`);
+          verifiedCount++;
+        } else if (status === "unknown") {
+          verificationResults.push(`⚠️ URL could not be checked automatically (timeout/network) — not evidence of a broken link: ${ref.url}`);
+        } else {
+          verificationResults.push(`❌ URL not found (${status}): ${ref.url}`);
           failedCount++;
         }
       }
@@ -648,8 +686,9 @@ Check for:
 - Were references found in the manuscript? If not, flag this as an issue (except for Field Notes which may have fewer).
 - Do the DOIs resolve and match the claimed titles and authors?
 - Are there title or author mismatches?
-- Are any DOIs non-existent (fabricated)?
-- Are any URLs broken or unreachable?
+- Are any DOIs non-existent (fabricated)? ONLY treat a DOI as fabricated when the results explicitly say "❌ ... NOT FOUND in Crossref, DataCite or the DOI resolver". Dataset DOIs (Figshare 10.6084, Zenodo 10.5281, Dryad 10.5061) are valid DataCite DOIs.
+- Are any URLs broken? ONLY lines marked "❌ URL not found" are broken. Lines marked ℹ️ or ⚠️ are valid or unverifiable and must NOT be reported as issues or lower the score.
+- Websites, official reports, platform documentation and data portals (e.g. iNaturalist, GBIF, NGO pages) are legitimate sources for citizen-science and observational work; do not penalise them as a formatting issue.
 - Is the number of references appropriate for the manuscript type?
 - Do references follow the journal's reference format?
 - Are references relevant to the manuscript's topic?

@@ -1,0 +1,2 @@
+ALTER TABLE public.manuscript_submissions DROP CONSTRAINT manuscript_submissions_pipeline_status_check;
+ALTER TABLE public.manuscript_submissions ADD CONSTRAINT manuscript_submissions_pipeline_status_check CHECK (pipeline_status = ANY (ARRAY['pending','running','passed','failed','error','editor_review','paused']));

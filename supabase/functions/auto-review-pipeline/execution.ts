@@ -21,3 +21,10 @@ export function progressPercent(completed: number): number {
   // Reserve the final 10% for saving the verdict and review note.
   return Math.round(Math.min(6, Math.max(0, completed)) / 6 * 90);
 }
+/** Classifies the final HTTP status of a reference URL check. Sites that block bots are not broken links. */
+export function classifyUrlStatus(status: number | null): "ok" | "blocked" | "unknown" | string {
+  if (status === null || status >= 500) return "unknown";
+  if (status < 400) return "ok";
+  if ([401, 403, 405, 406, 429, 451].includes(status)) return "blocked";
+  return `HTTP ${status}`;
+}

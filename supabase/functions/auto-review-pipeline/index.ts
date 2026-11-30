@@ -2,7 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3";
-import { CHECK_NAMES, mapBounded, progressPercent } from "./execution.ts";
+import { CHECK_NAMES, mapBounded, progressPercent, classifyUrlStatus } from "./execution.ts";
 import { unzipSync, strFromU8 } from "npm:fflate@0.8.2";
 
 const AI_URL = "https://ai.gateway.lovable.dev/v1/chat/completions";
@@ -114,7 +114,7 @@ async function resolveNonCrossrefDoi(doi: string): Promise<{ found: boolean; unk
   return { found: false, unknown };
 }
 
-export async function checkUrl(url: string): Promise<"ok" | "blocked" | "unknown" | string> {
+async function checkUrl(url: string): Promise<"ok" | "blocked" | "unknown" | string> {
   let last: number | null = null;
   for (const method of ["HEAD", "GET"]) {
     try {
@@ -125,9 +125,7 @@ export async function checkUrl(url: string): Promise<"ok" | "blocked" | "unknown
       if (r.status === 404 || r.status === 410) { if (method === "GET") return `HTTP ${r.status}`; continue; }
     } catch { /* try next method */ }
   }
-  if (last === null) return "unknown";
-  if ([401, 403, 405, 406, 429, 451].includes(last) || last >= 500) return last >= 500 ? "unknown" : "blocked";
-  return `HTTP ${last}`;
+  return classifyUrlStatus(last);
 }
 
 serve(async (req) => {

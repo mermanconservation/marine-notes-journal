@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileText, Download, ArrowLeft, Quote, Paperclip } from "lucide-react";
 import type { Article } from "@/types/article";
 import { PromotionAssistant } from "@/components/PromotionAssistant";
+import ArticleCitations from "@/components/ArticleCitations";
 import { AuthorWithOrcid } from "@/components/AuthorWithOrcid";
 import { useArticles } from "@/hooks/useArticles";
 import { Helmet } from "react-helmet-async";
@@ -180,6 +181,8 @@ const DOIResolver = () => {
               {article.authors} ({new Date(article.publicationDate).getFullYear()}). {article.title}. <em>Marine Notes Journal</em>, <em>{article.volume}</em>({article.issue}){article.pages ? `, ${article.pages}` : ""}. {(article as any).externalDoi ? `https://doi.org/${(article as any).externalDoi}` : article.doi}
             </p>
           </div>
+
+          <ArticleCitations articleId={article.doi} />
 
           {article.supplementaryFiles && article.supplementaryFiles.length > 0 && (
             <div className="mb-6 p-4 border rounded-lg">

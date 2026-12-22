@@ -52,6 +52,15 @@ test("citations are reported per verified source and unavailable without data", 
   expect(openalex.checkedAt).toBe("2026-12-02T00:00:00Z");
 });
 
+test("an article's verified zero is shown as zero, while unreported sources stay unavailable", () => {
+  const rows = [
+    { article_id: "A", source: "openalex", citation_count: 0, checked_at: "2026-12-01T00:00:00Z" },
+    { article_id: "B", source: "opencitations", citation_count: 8, checked_at: "2026-12-02T00:00:00Z" },
+  ];
+  expect(summariseCitations(rows, "openalex", ["A"])!.total).toBe(0);
+  expect(summariseCitations(rows, "opencitations", ["A"])).toBeNull();
+});
+
 test("the journal's article ID is never treated as a DOI", () => {
   expect(authenticDoi("MNJ-2026-008")).toBeUndefined();
   expect(authenticDoi("")).toBeUndefined();

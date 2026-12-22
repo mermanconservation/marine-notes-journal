@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { formatDateLong } from "@/lib/utils";
 import { useParams, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,7 @@ import { FileText, Download, ArrowLeft, Quote, Paperclip } from "lucide-react";
 import type { Article } from "@/types/article";
 import { PromotionAssistant } from "@/components/PromotionAssistant";
 import ArticleCitations from "@/components/ArticleCitations";
+import ArticleUsage from "@/components/ArticleUsage";
 import { AuthorWithOrcid } from "@/components/AuthorWithOrcid";
 import { useArticles } from "@/hooks/useArticles";
 import { Helmet } from "react-helmet-async";
@@ -16,6 +18,7 @@ import { trackArticleUsage } from "@/lib/usageTracking";
 const DOIResolver = () => {
   const { doi } = useParams<{ doi: string }>();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { articles } = useArticles();
   const [article, setArticle] = useState<Article | null>(null);
 
@@ -31,8 +34,10 @@ const DOIResolver = () => {
   // Counts one abstract view per article opened; the backend ignores repeats and automated agents.
   const articleId = article?.doi;
   useEffect(() => {
-    if (articleId) trackArticleUsage(articleId, "abstract_view");
-  }, [articleId]);
+    if (articleId) trackArticleUsage(articleId, "abstract_view", () => {
+      void queryClient.invalidateQueries({ queryKey: ["article-usage-totals"] });
+    });
+  }, [articleId, queryClient]);
 
   if (!article) {
     return (
@@ -182,6 +187,7 @@ const DOIResolver = () => {
           </div>
 
           <ArticleCitations articleId={article.doi} />
+          <ArticleUsage articleId={article.doi} detailed />
 
           {article.supplementaryFiles && article.supplementaryFiles.length > 0 && (
             <div className="mb-6 p-4 border rounded-lg">
@@ -220,7 +226,9 @@ const DOIResolver = () => {
 
           <div className="flex gap-4">
             <Button asChild size="lg">
-              <a href={article.pdfUrl} download onClick={() => trackArticleUsage(article.doi, "pdf_download")}>
+              <a href={article.pdfUrl} download onClick={() => trackArticleUsage(article.doi, "pdf_download", () => {
+                void queryClient.invalidateQueries({ queryKey: ["article-usage-totals"] });
+              })}>
                 <Download className="mr-2 h-4 w-4" />
                 Download PDF
               </a>

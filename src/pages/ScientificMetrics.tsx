@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { supabase } from "@/integrations/supabase/client";
 import { useArticles } from "@/hooks/useArticles";
+import { useArticleUsage } from "@/hooks/useArticleUsage";
 import { formatDate } from "@/lib/utils";
 import { METADATA_EXPORT_URL, OAI_BASE_URL, SITEMAP_URL } from "@/lib/openMetadata";
 import {
@@ -12,7 +13,6 @@ import {
   summariseCitations,
   summariseUsage,
   type CitationRow,
-  type UsageRow,
 } from "@/utils/scientificMetrics";
 
 const NOT_AVAILABLE = "Not yet available";
@@ -36,15 +36,7 @@ const Stat = ({ label, value, note }: { label: string; value: string; note?: str
 const ScientificMetrics = () => {
   const { articles } = useArticles();
 
-  const usageQuery = useQuery({
-    queryKey: ["article-usage-totals"],
-    queryFn: async () => {
-      const { data, error } = await supabase.rpc("article_usage_totals");
-      if (error) throw error;
-      return (data ?? []) as UsageRow[];
-    },
-    staleTime: 60_000,
-  });
+  const usageQuery = useArticleUsage();
   const citationQuery = useQuery({
     queryKey: ["article-citation-counts"],
     queryFn: async () => {

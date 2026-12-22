@@ -40,3 +40,6 @@
 - [ ] Confirm OpenAIRE validation, aggregation and indexing; waits on OpenAIRE and must not be inferred from registration.
 - [ ] Enable OpenAIRE UsageCounts and enter its assigned Matomo site ID and authentication token; waits on OpenAIRE credentials.
 - [ ] Check the admin integration settings on screen as an administrator; waits on an administrator session.
+
+# Manuscript usage counts
+- [x] Display recorded article views and PDF downloads beneath manuscripts on the homepage, archive, issue and article pages; verified per-article counts, missing/error states, visit and download refresh, and phone layout with controlled test data. All 33 regression tests passed.

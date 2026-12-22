@@ -40,6 +40,24 @@ test("usage totals add up per event type across published articles", () => {
   expect(usage.since).toBe("2026-12-22T08:00:00Z");
 });
 
+test("manuscript views and downloads are isolated to that article, without counting PDF opens as page views", () => {
+  const rows = [
+    { article_id: "A", event_type: "abstract_view", total: 5 },
+    { article_id: "A", event_type: "fulltext_view", total: 9 },
+    { article_id: "A", event_type: "pdf_download", total: 3 },
+    { article_id: "B", event_type: "abstract_view", total: 100 },
+  ];
+  const counts = summariseUsage(rows, ["A"])!;
+  expect(counts.totals.abstract_view).toBe(5);
+  expect(counts.totals.pdf_download).toBe(3);
+  expect(summariseUsage(rows, ["C"])).toBeNull();
+});
+
+test("a recorded article with no download events has zero downloads", () => {
+  const counts = summariseUsage([{ article_id: "A", event_type: "abstract_view", total: 1 }], ["A"])!;
+  expect(counts.totals.pdf_download).toBe(0);
+});
+
 test("citations are reported per verified source and unavailable without data", () => {
   const rows = [
     { article_id: "A", source: "openalex", citation_count: 3, checked_at: "2026-12-01T00:00:00Z" },

@@ -6,6 +6,7 @@ import { FileText, Users, Globe, BookOpen, ArrowRight } from "lucide-react";
 import heroImage from "@/assets/hero-ocean.jpg";
 import { useArticles } from "@/hooks/useArticles";
 import { volumeYear } from "@/utils/volumeYear";
+import ArticleUsage from "@/components/ArticleUsage";
 
 const Homepage = () => {
   const { articles } = useArticles();
@@ -154,6 +155,7 @@ const Homepage = () => {
                       </Link>
                       <p className="text-muted-foreground mb-2">{article.authors}</p>
                       <p className="text-sm text-accent font-medium">{article.issue}</p>
+                      <ArticleUsage articleId={article.doi} />
                     </div>
                     <Button asChild variant="ghost" size="sm">
                       <Link to={`/doi/${article.doi}`}>Read More</Link>

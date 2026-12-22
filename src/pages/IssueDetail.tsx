@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { ArrowLeft, Download, Loader2 } from "lucide-react";
 import { AuthorWithOrcid } from "@/components/AuthorWithOrcid";
+import ArticleUsage from "@/components/ArticleUsage";
 import { useArticles } from "@/hooks/useArticles";
 import { findStaticIssue } from "@/hooks/useIssues";
 import { supabase } from "@/integrations/supabase/client";
@@ -154,6 +155,7 @@ const IssueDetail = () => {
                   </div>
                   <p className="text-sm text-muted-foreground mt-2 line-clamp-2">{article.abstract}</p>
                   <p className="text-xs font-mono text-primary mt-2">Article ID: {article.doi}</p>
+                  <ArticleUsage articleId={article.doi} />
                 </CardContent>
               </Card>
             ))}

@@ -11,6 +11,8 @@ import { useIssues } from "@/hooks/useIssues";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { volumeYear } from "@/utils/volumeYear";
+import ArticleUsage from "@/components/ArticleUsage";
+import { trackArticleUsage } from "@/lib/usageTracking";
 
 
 const Archive = () => {
@@ -216,12 +218,17 @@ const Archive = () => {
                         </div>
                         <h4 className="font-medium text-sm mb-1">{article.title}</h4>
                         <p className="text-xs text-muted-foreground">{article.authors}</p>
+                        <ArticleUsage articleId={article.doi} />
                       </div>
                       {article.pdfUrl && (
                         <Button
                           variant="ghost"
                           size="sm"
-                          onClick={() => window.open(article.pdfUrl!, '_blank', 'noopener,noreferrer')}
+                          aria-label={`View PDF: ${article.title}`}
+                          onClick={() => {
+                            trackArticleUsage(article.doi, "fulltext_view");
+                            window.open(article.pdfUrl!, '_blank', 'noopener,noreferrer');
+                          }}
                         >
                           <Download className="h-4 w-4" />
                         </Button>
@@ -304,14 +311,16 @@ const Archive = () => {
                               </div>
                               <h4 className="font-medium text-sm mb-1">{article.title}</h4>
                               <p className="text-xs text-muted-foreground">{article.authors}</p>
+                              <ArticleUsage articleId={article.doi} />
                             </div>
                             {article.pdfUrl && (
                               <Button 
                                 variant="ghost" 
                                 size="sm"
+                                aria-label={`View PDF: ${article.title}`}
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  console.log('Opening PDF:', article.pdfUrl);
+                                  trackArticleUsage(article.doi, "fulltext_view");
                                   window.open(article.pdfUrl, '_blank', 'noopener,noreferrer');
                                 }}
                               >

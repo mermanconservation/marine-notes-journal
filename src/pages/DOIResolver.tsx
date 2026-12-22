@@ -9,6 +9,8 @@ import { PromotionAssistant } from "@/components/PromotionAssistant";
 import { AuthorWithOrcid } from "@/components/AuthorWithOrcid";
 import { useArticles } from "@/hooks/useArticles";
 import { Helmet } from "react-helmet-async";
+import { JOURNAL, scholarlyArticleJsonLd, toPublicArticle, type RawArticle } from "../../supabase/functions/_shared/journalMetadata";
+import { trackArticleUsage } from "@/lib/usageTracking";
 
 const DOIResolver = () => {
   const { doi } = useParams<{ doi: string }>();
@@ -24,6 +26,12 @@ const DOIResolver = () => {
       setArticle((found as unknown as Article) || null);
     }
   }, [doi, articles]);
+
+  // Counts one abstract view per article opened; the backend ignores repeats and automated agents.
+  const articleId = article?.doi;
+  useEffect(() => {
+    if (articleId) trackArticleUsage(articleId, "abstract_view");
+  }, [articleId]);
 
   if (!article) {
     return (
@@ -46,7 +54,8 @@ const DOIResolver = () => {
     );
   }
 
-  const authorList = article.authors.split(", ").map(a => a.trim());
+  const record = toPublicArticle(article as unknown as RawArticle);
+  const landingUrl = `${JOURNAL.baseUrl}/doi/${article.doi}`;
   const pdfFullUrl = article.pdfUrl.startsWith("http")
     ? article.pdfUrl
     : `https://www.marinenotesjournal.com${article.pdfUrl}`;
@@ -57,41 +66,48 @@ const DOIResolver = () => {
         <title>{article.title} | Marine Notes Journal</title>
         <meta name="description" content={article.abstract.substring(0, 160)} />
         <meta name="citation_title" content={article.title} />
-        <meta name="citation_publication_date" content={article.publicationDate} />
-        <meta name="citation_journal_title" content="Marine Notes Journal" />
-        <meta name="citation_journal_abbrev" content="Mar. Notes J." />
-        <meta name="citation_issn" content="2979-8841" />
+        {record?.authors.map((author) => (
+          <meta key={`ca-${author.name}`} name="citation_author" content={author.name} />
+        ))}
+        {record?.authors.filter((author) => author.orcid).map((author) => (
+          <meta key={`co-${author.orcid}`} name="citation_author_orcid" content={author.orcid} />
+        ))}
+        <meta name="citation_publication_date" content={article.publicationDate.replace(/-/g, "/")} />
+        <meta name="citation_journal_title" content={JOURNAL.title} />
+        <meta name="citation_journal_abbrev" content={JOURNAL.abbreviation} />
+        <meta name="citation_issn" content={JOURNAL.issn} />
         <meta name="citation_volume" content={article.volume} />
         <meta name="citation_issue" content={article.issue} />
-        {article.pages && <meta name="citation_firstpage" content={article.pages.split("-")[0]} />}
-        {article.pages && article.pages.includes("-") && (
-          <meta name="citation_lastpage" content={article.pages.split("-")[1]} />
-        )}
-        <meta name="citation_doi" content={article.doi} />
-        <meta name="citation_pdf_url" content={pdfFullUrl} />
-        <meta name="citation_publisher" content="Marine Notes Journal" />
+        {record?.firstPage && <meta name="citation_firstpage" content={record.firstPage} />}
+        {record?.lastPage && <meta name="citation_lastpage" content={record.lastPage} />}
+        {/* Only a registered DOI is declared; the journal's article ID is not a DOI. */}
+        {record?.doi && <meta name="citation_doi" content={record.doi} />}
+        <meta name="citation_abstract_html_url" content={landingUrl} />
+        {article.pdfUrl && <meta name="citation_pdf_url" content={pdfFullUrl} />}
+        <meta name="citation_publisher" content={JOURNAL.publisher} />
+        <meta name="citation_language" content={record?.language ?? JOURNAL.language} />
         <meta name="DC.title" content={article.title} />
+        {record?.authors.map((author) => (
+          <meta key={`dc-${author.name}`} name="DC.creator" content={author.name} />
+        ))}
         <meta name="DC.date" content={article.publicationDate} />
-        <meta name="DC.publisher" content="Marine Notes Journal" />
-        <meta name="DC.source" content="Marine Notes Journal, ISSN 2979-8841" />
+        <meta name="DC.publisher" content={JOURNAL.publisher} />
+        <meta name="DC.source" content={`${JOURNAL.title}, ISSN ${JOURNAL.issn}`} />
         <meta name="DC.type" content="Text" />
         <meta name="DC.format" content="application/pdf" />
-        <meta name="DC.identifier" content={`doi:${article.doi}`} />
-        <meta name="prism.issn" content="2979-8841" />
+        <meta name="DC.rights" content={JOURNAL.licenseUrl} />
+        <meta name="DC.identifier" content={record?.doi ? `https://doi.org/${record.doi}` : landingUrl} />
+        <meta name="prism.issn" content={JOURNAL.issn} />
         <meta property="og:title" content={`${article.title} | Marine Notes Journal`} />
         <meta property="og:description" content={article.abstract.substring(0, 160)} />
-        <meta property="og:url" content={`https://www.marinenotesjournal.com/doi/${article.doi}`} />
+        <meta property="og:url" content={landingUrl} />
         <meta property="og:type" content="article" />
-        <link rel="canonical" href={`https://www.marinenotesjournal.com/doi/${article.doi}`} />
-
+        <link rel="canonical" href={landingUrl} />
+        <link rel="license" href={JOURNAL.licenseUrl} />
+        {record && (
+          <script type="application/ld+json">{JSON.stringify(scholarlyArticleJsonLd(record))}</script>
+        )}
       </Helmet>
-      {/* Render author meta tags outside Helmet using portal-free approach */}
-      {authorList.map((author, i) => (
-        <Helmet key={`author-${i}`}>
-          <meta name="citation_author" content={author} />
-          <meta name="DC.creator" content={author} />
-        </Helmet>
-      ))}
       <Button 
         variant="ghost" 
         onClick={() => navigate("/archive")}
@@ -201,13 +217,13 @@ const DOIResolver = () => {
 
           <div className="flex gap-4">
             <Button asChild size="lg">
-              <a href={article.pdfUrl} download>
+              <a href={article.pdfUrl} download onClick={() => trackArticleUsage(article.doi, "pdf_download")}>
                 <Download className="mr-2 h-4 w-4" />
                 Download PDF
               </a>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href={article.pdfUrl} target="_blank" rel="noopener noreferrer">
+              <a href={article.pdfUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackArticleUsage(article.doi, "fulltext_view")}>
                 <FileText className="mr-2 h-4 w-4" />
                 View PDF
               </a>

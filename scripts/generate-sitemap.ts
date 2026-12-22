@@ -1,7 +1,10 @@
 // Runs before `vite dev` and `vite build` (predev/prebuild hooks); writes public/sitemap.xml.
 
-import { readFileSync, writeFileSync } from "fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "fs";
 import { resolve } from "path";
+import { type RawArticle, toPublicArticles } from "../supabase/functions/_shared/journalMetadata";
+import { OAI_BASE_URL } from "../src/lib/openMetadata";
+import { articleMetadataPage, metadataExport } from "./articleMetadataPages";
 
 const BASE_URL = "https://www.marinenotesjournal.com";
 
@@ -33,6 +36,7 @@ const entries: SitemapEntry[] = [
   { path: "/editorial-board", changefreq: "monthly", priority: "0.6" },
   { path: "/ai-editorial-model", changefreq: "monthly", priority: "0.6" },
   { path: "/archive", changefreq: "weekly", priority: "0.9" },
+  { path: "/metrics", changefreq: "weekly", priority: "0.5" },
   { path: "/doi-search", changefreq: "monthly", priority: "0.5" },
   { path: "/contact", changefreq: "yearly", priority: "0.4" },
   ...issues.map((i) => ({
@@ -45,6 +49,13 @@ const entries: SitemapEntry[] = [
     lastmod: a.publicationDate,
     changefreq: "yearly" as const,
     priority: "0.8",
+  })),
+  // Static metadata pages, readable by crawlers that do not run scripts.
+  ...articles.map((a) => ({
+    path: `/articles/${a.doi}.html`,
+    lastmod: a.publicationDate,
+    changefreq: "yearly" as const,
+    priority: "0.5",
   })),
 ];
 
@@ -71,4 +82,20 @@ function generateSitemap(entries: SitemapEntry[]) {
 }
 
 writeFileSync(resolve("public/sitemap.xml"), generateSitemap(entries));
+// Static article metadata pages and the public metadata export, rebuilt from the catalog each time.
+const publicArticles = toPublicArticles(publicCatalog.articles as RawArticle[]);
+const articlesDir = resolve("public/articles");
+mkdirSync(articlesDir, { recursive: true });
+for (const file of readdirSync(articlesDir)) {
+  if (file.endsWith(".html")) rmSync(resolve(articlesDir, file));
+}
+for (const article of publicArticles) {
+  writeFileSync(resolve(articlesDir, `${article.articleId}.html`), articleMetadataPage(article));
+}
+mkdirSync(resolve("public/metadata"), { recursive: true });
+writeFileSync(
+  resolve("public/metadata/articles.json"),
+  JSON.stringify(metadataExport(publicArticles, OAI_BASE_URL), null, 2) + "\n",
+);
+console.log(`${publicArticles.length} article metadata pages and metadata/articles.json written`);
 console.log(`sitemap.xml written (${entries.length} entries)`);

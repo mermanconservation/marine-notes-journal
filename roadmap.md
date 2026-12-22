@@ -28,3 +28,10 @@
 - [x] Add the indexing readiness section to the admin panel, with conflicts against the AI-led model stated explicitly.
 - [ ] Cite the evidence for the "first" claim on the AI-led editorial model page; waits on the publisher sending it.
 - [x] State on the page and dashboard that editorial board members act as the reviewers.
+
+# Open metadata and scientific metrics
+- [x] OAI-PMH 2.0 endpoint with oai_dc and oai_openaire, validated against the official schemas; all 8 published articles harvestable.
+- [x] Static metadata page per article, public metadata export, corrected article tags and sitemap entries.
+- [x] Scientific metrics page with measured usage, verified-only citations and yearly statistics; admin integration settings.
+- [ ] Register the journal in OpenAIRE PROVIDE and enter the assigned usage-statistics credentials; waits on the publisher and OpenAIRE.
+- [ ] Check the admin integration settings on screen as an administrator; waits on an administrator session.

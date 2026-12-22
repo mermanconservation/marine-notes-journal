@@ -29,6 +29,20 @@
       "when": 1796073739017,
       "tag": "0003_allow_editor_review_pipeline_status",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797927613633,
+      "tag": "0004_scientific_metrics",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797927915435,
+      "tag": "0005_metrics_integrations_policy_performance",
+      "breakpoints": true
     }
   ]
 }

@@ -22,3 +22,8 @@ verify_jwt = false
 verify_jwt = false
 
 
+[functions.oai]
+verify_jwt = false
+
+[functions.scientific-metrics]
+verify_jwt = false

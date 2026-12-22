@@ -14,6 +14,56 @@ export type Database = {
   }
   public: {
     Tables: {
+      article_citation_counts: {
+        Row: {
+          article_id: string
+          checked_at: string
+          citation_count: number
+          doi: string
+          source: string
+        }
+        ComputedFields: never
+        Insert: {
+          article_id: string
+          checked_at?: string
+          citation_count: number
+          doi: string
+          source: string
+        }
+        Update: {
+          article_id?: string
+          checked_at?: string
+          citation_count?: number
+          doi?: string
+          source?: string
+        }
+        Relationships: []
+      }
+      article_usage_events: {
+        Row: {
+          article_id: string
+          created_at: string
+          event_type: string
+          id: number
+          visitor_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          article_id: string
+          created_at?: string
+          event_type: string
+          id?: never
+          visitor_hash: string
+        }
+        Update: {
+          article_id?: string
+          created_at?: string
+          event_type?: string
+          id?: never
+          visitor_hash?: string
+        }
+        Relationships: []
+      }
       articles: {
         Row: {
           abstract: string
@@ -245,6 +295,31 @@ export type Database = {
         }
         Relationships: []
       }
+      metrics_integrations: {
+        Row: {
+          config: NonNullable<Json>
+          enabled: boolean
+          key: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          config?: NonNullable<Json>
+          enabled?: boolean
+          key: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          config?: NonNullable<Json>
+          enabled?: boolean
+          key?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       submission_reviews: {
         Row: {
           action: string
@@ -357,6 +432,15 @@ export type Database = {
         Args: { _paths: string[]; _submission_id: string }
         Returns: undefined
       }
+      article_usage_totals: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          article_id: string
+          event_type: string
+          first_recorded: string
+          total: number
+        }[]
+      }
       claim_submissions_by_email: {
         Args: Record<PropertyKey, never>
         Returns: number
@@ -371,6 +455,14 @@ export type Database = {
       mark_submission_already_published: {
         Args: { _submission_id: string }
         Returns: undefined
+      }
+      record_article_usage: {
+        Args: {
+          _article_id: string
+          _event_type: string
+          _visitor_hash: string
+        }
+        Returns: boolean
       }
     }
     Enums: {

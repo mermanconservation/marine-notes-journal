@@ -25,6 +25,7 @@ import { normalizeArticleType } from "../../supabase/functions/_shared/articleTy
 import { publicationPdfPath } from "@/utils/publicationPdfPath";
 import { PUBLICATION_RECORDED_NOTE, recordedPublicationIds } from "@/utils/publicationTracking";
 import IndexingReadiness from "@/components/IndexingReadiness";
+import MetricsIntegrations from "@/components/MetricsIntegrations";
 
 
 
@@ -1476,6 +1477,8 @@ const AdminPanel = () => {
         </Card>
 
         <IndexingReadiness />
+
+        <MetricsIntegrations />
 
         {/* User Roles */}
         <Card>

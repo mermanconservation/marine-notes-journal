@@ -28,11 +28,12 @@ export type Database = {
           pdf_url: string | null
           publication_date: string
           resolver_url: string
-          supplementary_files: Json
+          supplementary_files: NonNullable<Json>
           title: string
           type: string
           volume: string
         }
+        ComputedFields: never
         Insert: {
           abstract: string
           authors: string
@@ -46,7 +47,7 @@ export type Database = {
           pdf_url?: string | null
           publication_date?: string
           resolver_url: string
-          supplementary_files?: Json
+          supplementary_files?: NonNullable<Json>
           title: string
           type: string
           volume: string
@@ -64,7 +65,7 @@ export type Database = {
           pdf_url?: string | null
           publication_date?: string
           resolver_url?: string
-          supplementary_files?: Json
+          supplementary_files?: NonNullable<Json>
           title?: string
           type?: string
           volume?: string
@@ -83,6 +84,7 @@ export type Database = {
           submission_id: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           author_email: string
           author_name: string
@@ -128,6 +130,7 @@ export type Database = {
           volume: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           cover_url?: string | null
           created_at?: string
@@ -183,6 +186,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           abstract: string
           all_authors: string
@@ -250,6 +254,7 @@ export type Database = {
           reviewer_id: string
           submission_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           comment?: string | null
@@ -288,6 +293,7 @@ export type Database = {
           status: string
           submission_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           decided_at?: string | null
@@ -327,6 +333,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -350,7 +357,10 @@ export type Database = {
         Args: { _paths: string[]; _submission_id: string }
         Returns: undefined
       }
-      claim_submissions_by_email: { Args: never; Returns: number }
+      claim_submissions_by_email: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

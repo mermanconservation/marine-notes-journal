@@ -25,6 +25,7 @@ export interface Article {
   volume: string;
   issue: string;
   abstract: string;
+  keywords?: string[];
   pages?: string;
   supplementaryFiles?: SupplementaryFile[];
   metrics?: ArticleMetrics;

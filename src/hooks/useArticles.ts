@@ -16,6 +16,7 @@ export interface UnifiedArticle {
   volume: string;
   issue: string;
   abstract: string;
+  keywords?: string[];
   pages?: string;
   supplementaryFiles?: { name: string; url: string }[];
 }
@@ -34,6 +35,7 @@ function mapStaticArticles(): UnifiedArticle[] {
     volume: a.volume,
     issue: a.issue,
     abstract: a.abstract,
+    keywords: (a as any).keywords || undefined,
     pages: (a as any).pages,
     supplementaryFiles: (a as any).supplementaryFiles || undefined,
   }));
@@ -61,6 +63,7 @@ async function fetchDbArticles(): Promise<UnifiedArticle[]> {
     volume: a.volume,
     issue: a.issue,
     abstract: a.abstract,
+    keywords: Array.isArray(a.keywords) ? a.keywords : undefined,
     pages: a.pages || undefined,
     supplementaryFiles: Array.isArray(a.supplementary_files) ? a.supplementary_files : undefined,
   }));

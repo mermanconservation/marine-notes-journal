@@ -92,6 +92,21 @@ Deno.test("a registered DOI and ORCID are emitted, and markup in text is escaped
   assertStringIncludes(xml, "Article 1 &lt;on&gt; &quot;reefs&quot; &amp; seagrass");
 });
 
+Deno.test("printed keywords become subjects in both public metadata formats", () => {
+  const [withKeywords] = toPublicArticles([raw(1, { keywords: ["Killer whale", "Orcinus orca", "incidents"] })]);
+  for (const prefix of ["oai_dc", "oai_openaire"]) {
+    const xml = handleOai(
+      new URLSearchParams(`verb=GetRecord&metadataPrefix=${prefix}&identifier=oai:marinenotesjournal.com:MNJ-2026-001`),
+      [withKeywords],
+      { baseUrl, now },
+    );
+    const tag = prefix === "oai_dc" ? "dc:subject" : "datacite:subject";
+    assertStringIncludes(xml, `<${tag}>Killer whale</${tag}>`);
+    assertStringIncludes(xml, `<${tag}>Orcinus orca</${tag}>`);
+    assertStringIncludes(xml, `<${tag}>incidents</${tag}>`);
+  }
+});
+
 Deno.test("openaire records carry only recommended fields the published record supports", () => {
   const [withFiles] = toPublicArticles([raw(1, {
     pages: "8-25",

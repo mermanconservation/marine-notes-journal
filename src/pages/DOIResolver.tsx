@@ -86,6 +86,7 @@ const DOIResolver = () => {
         {article.pdfUrl && <meta name="citation_pdf_url" content={pdfFullUrl} />}
         <meta name="citation_publisher" content={JOURNAL.publisher} />
         <meta name="citation_language" content={record?.language ?? JOURNAL.language} />
+        {record?.keywords.length ? <meta name="citation_keywords" content={record.keywords.join("; ")} /> : null}
         <meta name="DC.title" content={article.title} />
         {record?.authors.map((author) => (
           <meta key={`dc-${author.name}`} name="DC.creator" content={author.name} />

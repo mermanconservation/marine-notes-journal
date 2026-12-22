@@ -13,6 +13,11 @@
       "volume": "1",
       "issue": "1",
       "abstract": "During 2025, the Iberian killer whale (Orcinus orca) population exhibited an ongoing pattern of interactions with sailing boats, mainly along the Portuguese Atlantic coast and Strait of Gibraltar. This report provides an updated overview of incidents recorded from January to October 2025, analysing their geographic distribution, frequency, and behavioural characteristics. The study explores possible motivations, cultural transmission, and management strategies for both conservationists and mariners.",
+      "keywords": [
+        "Killer whale",
+        "Orcinus orca",
+        "incidents"
+      ],
       "pages": "1-5",
       "metrics": {
         "citations": 0,
@@ -35,6 +40,12 @@
       "volume": "1",
       "issue": "1",
       "abstract": "This report assesses the environmental risks associated with the proposed floating liquefied natural gas terminal in the Pagasetic Gulf, an enclosed marine system in central Greece. The study is based on long term ecological monitoring by Merman Conservation, which includes systematic field observations of marine mammals, fish nurseries, seabirds, and seagrass habitats. The evidence shows that the project could alter the ecological balance of the gulf through increased underwater activity, thermal discharge, accidental fuel leakage, reduced water quality, and disturbance of sensitive breeding and feeding zones. Particular concern arises for resident dolphins, Posidonia oceanica seagrass meadows, and nursery grounds supporting commercial fisheries. The findings emphasize that the enclosed nature of the Pagasetic Gulf intensifies potential environmental impacts and supports the need for precautionary decision making and stronger conservation focused management before any industrial development proceeds.",
+      "keywords": [
+        "LNG terminal",
+        "Pagasetic Gulf",
+        "marine ecology",
+        "environmental risk"
+      ],
       "pages": "6-17",
       "metrics": {
         "citations": 0,
@@ -59,6 +70,11 @@
       "volume": "1",
       "issue": "1",
       "abstract": "On 24 January 2026, multiple independent reports confirmed the presence of a juvenile humpback whale (Megaptera novaeangliae) inside the Pagasetic Gulf, an area where sightings of large baleen whales are considered extremely rare. Winter swimmers between Volos and Agria first observed the animal, and later the same day, by a small fishing boat near Almyros, recorded it on video, where it appeared to be moving slowly and was possibly injured or distressed. According to eyewitness accounts and local media coverage, this is the first confirmed appearance of a whale in the Pagasetic Gulf in approximately 87 years, highlighting the exceptional nature of the event. The sighting has generated both scientific interest and serious conservation concern.",
+      "keywords": [
+        "Humpback Whale",
+        "Megaptera novaeangliae",
+        "Pagasetic Gulf"
+      ],
       "pages": "18-20"
     },
     {
@@ -76,6 +92,13 @@
       "volume": "1",
       "issue": "1",
       "abstract": "We report 152 georeferenced observations of nudibranch molluscs (Gastropoda: Nudibranchia) recorded in the shallow coastal waters of South-East Pelion, Magnesia, Greece between June 2017 and June 2025. Systematic monitoring was conducted primarily via snorkelling and freediving at depths of 0.5–3.0 m across nine survey sites spanning approximately 9.5 km of coastline from Ammitsa to Platanias. A total of 13 confirmed species were identified, with 83% of records attaining Research Grade status on the iNaturalist citizen science platform under the BiodiversityGR project. The assemblage is dominated by aeolid nudibranchs (suborder Aeolidina, 93% of records), particularly Cratena peregrina (53 records, 40.2%) and Flabellina affinis (36 records, 27.3%). Observations are strongly seasonal, with 72% of records in June.",
+      "keywords": [
+        "Nudibranchia",
+        "Aeolidina",
+        "Mediterranean",
+        "citizen science",
+        "Pelion"
+      ],
       "pages": "21-33"
     },
     {
@@ -91,6 +114,15 @@
       "volume": "1",
       "issue": "1",
       "abstract": "This report compiles thirteen shark sighting and stranding records from the UK South Coast and adjacent waters (Cornwall, Devon, Dorset, the Isle of Wight, Sussex, Wales, and the Channel Islands) reported between January 2025 and June 2026. Records were drawn from wildlife trust bulletins, local news outlets, an observatory sightings log, a rescue charity stranding report, university research news, and public social media posts, and were assigned a three-tier confidence rating (High, Medium, Low) based on source reliability and corroboration. Eight species or species groups are represented, including thresher shark (Alopias vulpinus), basking shark (Cetorhinus maximus), porbeagle shark, small-spotted catshark (Scyliorhinus canicula), smooth-hound shark, and a smalltooth sand tiger shark (Odontaspis ferox) stranding on Jersey, a species only first confirmed in UK and Irish waters in 2023. The compilation illustrates both the value and the limitations of media- and citizen-sourced elasmobranch records for regional monitoring, and is offered as a descriptive baseline to support further verification and longer-term trend analysis.",
+      "keywords": [
+        "elasmobranchs",
+        "shark sightings",
+        "strandings",
+        "citizen science",
+        "UK South Coast",
+        "English Channel",
+        "Channel Islands"
+      ],
       "pages": "34-43"
     },
     {
@@ -108,6 +140,14 @@
       "volume": "2",
       "issue": "1",
       "abstract": "The non-indigenous nimble spray crab Percnon gibbesi (H. Milne Edwards, 1853) has expanded rapidly across the Mediterranean Sea, including the Aegean and Ionian Seas, since its first regional record in 1999. We report the first documented occurrence of the species at Theotokos, southeastern Pelion, central Aegean Sea, Greece. An initial coastal biodiversity survey conducted under the NATIV-PELION monitoring programme recorded and photographed two individuals on 21 July 2026. A targeted follow-up survey on 22 July 2026 recorded 32 individuals at and around 39.19358894° N, 23.34314461° E, spanning size classes from small juveniles to large adults. Several specimens occupied crevices and sheltered interstices within the shallow rocky substrate, forming a dense local aggregation consistent with a probable settlement and refuge site. The co-occurrence of multiple size classes indicates that the record reflects more than the arrival of one or two transient individuals, and instead constitutes preliminary evidence of an established or actively establishing local population. Quantitative follow-up surveys are needed to characterise population density, spatial extent, reproductive status, and potential ecological interactions with native shallow-water grazers and benthic assemblages.",
+      "keywords": [
+        "Aegean Sea",
+        "alien species",
+        "biological invasion",
+        "Brachyura",
+        "early detection",
+        "range expansion"
+      ],
       "pages": "1-7"
     },
     {
@@ -156,6 +196,13 @@
       "volume": "2",
       "issue": "1",
       "abstract": "National Marine Week in the United Kingdom took place from 25 July to 9 August 2026. We analysed an iNaturalist export to characterise recording activity, taxonomic coverage and limitations for marine monitoring. Of 10,382 unique observation IDs, 10,375 fell within the event dates and 10,203 met the eligibility criteria (non-captive Research Grade or Needs ID records). These represented 1,868 observer accounts and 619 distinct recorded species names. A conservative taxonomic subset comprising Anthozoa, Scyphozoa, Echinodermata and Ctenophora contained 996 records from 377 accounts and 62 recorded species names; 809 records (81.2%) were Research Grade, representing 48 species names. The broad export included freshwater and terrestrial taxa, and the subset excluded numerous other marine taxa. Neither total represents a comprehensive marine inventory. The absence of documented standardised effort, habitat classification, detection histories and a reference community precludes estimation of abundance, population trends or biodiversity intactness. The dataset provides a descriptive reference for future reporting, while illustrating the importance of explicit taxonomic and geographic filters, identification review, effort metadata and responsible data sharing.",
+      "keywords": [
+        "citizen science",
+        "marine biodiversity",
+        "iNaturalist",
+        "National Marine Week",
+        "data quality"
+      ],
       "pages": "26-32",
       "supplementaryFiles": [
         {

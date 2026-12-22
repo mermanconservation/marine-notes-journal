@@ -34,6 +34,7 @@
 - [x] Static metadata page per article, public metadata export, corrected article tags and sitemap entries.
 - [x] Scientific metrics page with measured usage, verified-only citations and yearly statistics; admin integration settings.
 - [x] Register the journal in OpenAIRE PROVIDE; confirmed by the publisher on 22/12/2026, with all 8 records available from the live endpoint.
+- [x] Add the exact Keywords lines from the seven published PDFs that contain them to OAI subjects, metadata pages and article tags; leave MNJ-2026-007 without invented subjects. Live records verified against the PDFs and official schemas on 22/12/2026.
 - [ ] Confirm OpenAIRE validation, aggregation and indexing; waits on OpenAIRE and must not be inferred from registration.
 - [ ] Enable OpenAIRE UsageCounts and enter its assigned Matomo site ID and authentication token; waits on OpenAIRE credentials.
 - [ ] Check the admin integration settings on screen as an administrator; waits on an administrator session.

@@ -3,33 +3,18 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
 import { Award, Globe, Users, BookOpen, Target, ArrowRight } from "lucide-react";
-import articlesData from "@/data/articles.json";
+import { useArticles } from "@/hooks/useArticles";
+import { journalStatistics } from "@/utils/journalStatistics";
 
 const About = () => {
-  // Calculate dynamic stats from articles data
-  const publishedArticles = articlesData.articles.length;
-  
-  // Get unique authors
-  const uniqueAuthors = new Set<string>();
-  articlesData.articles.forEach(article => {
-    const authors = article.authors.split(',').map(a => a.trim());
-    authors.forEach(author => uniqueAuthors.add(author));
-  });
-  const contributingAuthors = uniqueAuthors.size;
-  
-  // Calculate years of publishing excellence (from earliest publication to now)
-  const publicationYears = articlesData.articles.map(article => 
-    new Date(article.publicationDate).getFullYear()
-  );
-  const earliestYear = Math.min(...publicationYears);
-  const currentYear = new Date().getFullYear();
-  const yearsOfExcellence = currentYear - earliestYear;
+  const { articles } = useArticles();
+  const { publishedArticles, contributingAuthors, volumes, issues } = journalStatistics(articles);
 
   const stats = [
     { number: publishedArticles.toString(), label: "Published Articles", icon: <BookOpen className="h-6 w-6" /> },
-    { number: "150+", label: "Countries Represented", icon: <Globe className="h-6 w-6" /> },
+    { number: volumes.toString(), label: "Volumes with Articles", icon: <BookOpen className="h-6 w-6" /> },
     { number: contributingAuthors.toString(), label: "Contributing Authors", icon: <Users className="h-6 w-6" /> },
-    { number: `${yearsOfExcellence} ${yearsOfExcellence === 1 ? 'Year' : 'Years'}`, label: "Publishing Excellence", icon: <Award className="h-6 w-6" /> }
+    { number: issues.toString(), label: "Issues with Articles", icon: <BookOpen className="h-6 w-6" /> }
   ];
 
   const focusAreas = [
@@ -52,34 +37,9 @@ const About = () => {
       description: "Marine Notes Journal established to advance open-access marine science publishing."
     },
     {
-      year: "-", 
-      title: "First Impact Factor",
-      description: "Achieved initial impact factor recognition within two years of operation."
-    },
-    {
-      year: "-",
-      title: "100th Article Published",
-      description: "Reached milestone of 100 published peer-reviewed articles."
-    },
-    {
-      year: "-",
-      title: "International Editorial Board",
-      description: "Expanded to include editorial board members from six continents."
-    },
-    {
-      year: "2026",
-      title: "Digital Transformation",
-      description: "Launched enhanced digital platform with improved manuscript submission system."
-    },
-    {
       year: "15/07/2026",
       title: "ISSN Assigned",
       description: "Marine Notes Journal received its official ISSN 2979-8841 (Online)."
-    },
-    {
-      year: "-",
-      title: "Sustainability Focus",
-      description: "Launched special issue series on marine sustainability and climate resilience."
     }
   ];
 
@@ -93,11 +53,12 @@ const About = () => {
               About Marine Notes Journal
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-Starting in 2026, Marine Notes Journal will be at the forefront of open-access marine science publication, fostering global collaboration in ocean research and conservation.            </p>
+              Founded in 2026, Marine Notes Journal is an AI-led, peer-reviewed, open-access marine science journal published by Merman Conservation Expeditions Ltd.
+            </p>
           </div>
 
           {/* Statistics */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-4" role="region" aria-label="Journal statistics">
             {stats.map((stat, index) => (
               <Card key={index} className="text-center hover:shadow-soft transition-shadow">
                 <CardContent className="p-6">
@@ -110,6 +71,9 @@ Starting in 2026, Marine Notes Journal will be at the forefront of open-access m
               </Card>
             ))}
           </div>
+          <p className="text-center text-sm text-muted-foreground mb-16">
+            Calculated from the published article catalog used by the Archive. Authors are counted by distinct names; volumes and issues are counted only when they contain published articles.
+          </p>
 
           <div className="grid gap-12 lg:grid-cols-2">
             {/* Mission & Vision */}

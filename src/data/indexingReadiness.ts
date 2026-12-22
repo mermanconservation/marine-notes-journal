@@ -134,10 +134,10 @@ export function buildReadinessItems(today: Date = new Date()): ReadinessItem[] {
       indexers: ["DOAJ", "Web of Science"],
       requirement:
         "The website contains no misleading information. DOAJ forbids references to Impact Factors or rankings the journal does not hold.",
-      status: "gap",
+      status: "partial",
       finding:
-        "The About page shows “First Impact Factor”, “100th Article Published” and an editorial board “from six continents” as milestones without a year, and “150+ Countries Represented”. None of these has happened.",
-      nextStep: "Remove these items or label them clearly as future aims. This does not affect the AI-led model.",
+        "The About page calculates article, author, volume and issue counts from the published catalog. Unsupported country, Impact Factor, 100th-article and six-continent claims have been removed, along with unverified timeline milestones.",
+      nextStep: "Keep statistics tied to published records and add milestones only when verified. Evidence for the journal's priority claim is tracked separately.",
     },
     {
       id: "rights",

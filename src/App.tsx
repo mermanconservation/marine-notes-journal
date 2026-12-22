@@ -22,6 +22,7 @@ import EditorSubmissions from "./pages/EditorSubmissions";
 import AdminPanel from "./pages/AdminPanel";
 import Promote from "./pages/Promote";
 import ContentManager from "./pages/ContentManager";
+import AiEditorialModel from "./pages/AiEditorialModel";
 import Layout from "./components/Layout/Layout";
 import { AccessibilityProvider } from "./context/AccessibilityContext";
 
@@ -41,6 +42,7 @@ const App = () => (
             <Route path="/submit" element={<SubmitManuscript />} />
             <Route path="/guidelines" element={<AuthorGuidelines />} />
             <Route path="/editorial-board" element={<EditorialBoard />} />
+            <Route path="/ai-editorial-model" element={<AiEditorialModel />} />
             <Route path="/archive" element={<Archive />} />
             <Route path="/archive/:volume/:issue" element={<IssueDetail />} />
             <Route path="/contact" element={<Contact />} />

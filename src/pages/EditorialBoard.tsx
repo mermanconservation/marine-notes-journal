@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Mail, MapPin, ExternalLink } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const EditorialBoard = () => {
   const editorInChief = {
@@ -88,6 +89,9 @@ const EditorialBoard = () => {
                     </div>
 
                     <p className="text-sm text-muted-foreground">{editorInChief.bio}</p>
+                    <Link to="/ai-editorial-model" className="mt-3 inline-block text-sm text-primary hover:underline">
+                      Read how the AI-led editorial model works
+                    </Link>
                   </div>
 
                   <div className="space-y-4">

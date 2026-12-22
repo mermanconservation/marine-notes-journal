@@ -38,6 +38,9 @@ const Footer = () => {
               <Link to="/editorial-board" className="block text-primary-foreground/80 hover:text-primary-foreground transition-colors">
                 Editorial Board
               </Link>
+              <Link to="/ai-editorial-model" className="block text-primary-foreground/80 hover:text-primary-foreground transition-colors">
+                AI-led editorial model
+              </Link>
               <Link to="/archive" className="block text-primary-foreground/80 hover:text-primary-foreground transition-colors">
                 Archive
               </Link>

@@ -23,3 +23,8 @@
 - [x] Diagnose and correct the National Marine Week article ID collision without changing the coral publication.
 - [x] Commit the new publication and its files to the Volume 2 archive, verify public views and downloads.
 - [x] Prevent reuse of committed publication IDs across all publishing entry points and run regression tests.
+# AI-led editorial model
+- [x] Publish the "AI-led editorial model" page and link it from the footer and Editorial Board.
+- [x] Add the indexing readiness section to the admin panel, with conflicts against the AI-led model stated explicitly.
+- [ ] Cite the evidence for the "first" claim on the AI-led editorial model page; waits on the publisher sending it.
+- [x] State on the page and dashboard that editorial board members act as the reviewers.

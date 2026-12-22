@@ -24,6 +24,7 @@ import { volumeYear } from "@/utils/volumeYear";
 import { normalizeArticleType } from "../../supabase/functions/_shared/articleType";
 import { publicationPdfPath } from "@/utils/publicationPdfPath";
 import { PUBLICATION_RECORDED_NOTE, recordedPublicationIds } from "@/utils/publicationTracking";
+import IndexingReadiness from "@/components/IndexingReadiness";
 
 
 
@@ -1473,6 +1474,8 @@ const AdminPanel = () => {
             )}
           </CardContent>
         </Card>
+
+        <IndexingReadiness />
 
         {/* User Roles */}
         <Card>

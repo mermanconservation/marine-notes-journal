@@ -67,12 +67,11 @@ const DOIResolver = () => {
         <title>{article.title} | Marine Notes Journal</title>
         <meta name="description" content={article.abstract.substring(0, 160)} />
         <meta name="citation_title" content={article.title} />
-        {record?.authors.map((author) => (
-          <meta key={`ca-${author.name}`} name="citation_author" content={author.name} />
-        ))}
-        {record?.authors.filter((author) => author.orcid).map((author) => (
-          <meta key={`co-${author.orcid}`} name="citation_author_orcid" content={author.orcid} />
-        ))}
+        {record?.authors.flatMap((author, index) => [
+          <meta key={`ca-${index}`} name="citation_author" content={author.name} />,
+          ...(author.affiliation ? [<meta key={`ci-${index}`} name="citation_author_institution" content={author.affiliation} />] : []),
+          ...(author.orcid ? [<meta key={`co-${index}`} name="citation_author_orcid" content={author.orcid} />] : []),
+        ])}
         <meta name="citation_publication_date" content={article.publicationDate.replace(/-/g, "/")} />
         <meta name="citation_journal_title" content={JOURNAL.title} />
         <meta name="citation_journal_abbrev" content={JOURNAL.abbreviation} />

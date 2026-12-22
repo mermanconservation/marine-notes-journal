@@ -44,6 +44,7 @@ export function articleMetaTags(a: PublicArticle): string[] {
     meta("DC.language", a.language),
     meta("DC.rights", JOURNAL.licenseUrl),
     meta("DC.identifier", a.doi ? `https://doi.org/${a.doi}` : a.landingPageUrl),
+    meta("DC.identifier", a.pdfUrl),
     a.pdfUrl ? meta("DC.format", "application/pdf") : "",
     meta("og:type", "article", "property"),
     meta("og:title", `${a.title} | ${JOURNAL.title}`, "property"),
@@ -62,6 +63,8 @@ export function articleMetadataPage(a: PublicArticle): string {
         : esc(author.name)
     )
     .join(", ");
+  const affiliations = a.authors.filter((author) => author.affiliation)
+    .map((author) => `<li>${esc(author.name)}: ${esc(author.affiliation!)}</li>`).join("\n");
   return `<!DOCTYPE html>
 <html lang="${esc(a.language)}">
   <head>
@@ -89,6 +92,7 @@ ${articleMetaTags(a).join("\n")}
       <p class="journal">${JOURNAL.title} · ISSN ${JOURNAL.issn} (Online)</p>
       <h1>${esc(a.title)}</h1>
       <p>${authors}</p>
+${affiliations ? `      <ul aria-label="Author affiliations">${affiliations}</ul>` : ""}
       <dl>
         <dt>Article type</dt><dd>${esc(a.articleType)}</dd>
         <dt>Published</dt><dd>${d}/${m}/${y}</dd>

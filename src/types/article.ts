@@ -18,6 +18,7 @@ export interface Article {
   title: string;
   authors: string;
   orcidIds?: string[];
+  affiliations?: string[];
   type: "Research" | "Notes" | "Review" | "Case Study" | "Conservation News" | "Technical Report / Risk Assessment";
   publicationDate: string;
   pdfUrl: string;

@@ -30,6 +30,7 @@
 - [x] State on the page and dashboard that editorial board members act as the reviewers.
 
 # Open metadata and scientific metrics
+- [x] Expose the PDF as the second dc:identifier and direct harvesters to script-free citation pages with manuscript-verified author affiliations; all eight live records, preview pages without scripts, and login-free public PDFs verified. Website tags reach the live site on publication.
 - [x] OAI-PMH 2.0 endpoint with oai_dc and oai_openaire, validated against the official schemas; all 8 published articles harvestable.
 - [x] Static metadata page per article, public metadata export, corrected article tags and sitemap entries.
 - [x] Scientific metrics page with measured usage, verified-only citations and yearly statistics; admin integration settings.

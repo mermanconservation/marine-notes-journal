@@ -93,6 +93,9 @@ export function dublinCore(a: PublicArticle): string {
     el("dc:type", "info:eu-repo/semantics/publishedVersion"),
     el("dc:type", a.articleType),
     a.pdfUrl ? el("dc:format", "application/pdf") : "",
+    // Harvesters must see complete citation tags without executing JavaScript.
+    el("dc:identifier", a.metadataPageUrl),
+    el("dc:identifier", a.pdfUrl),
     el("dc:identifier", a.landingPageUrl),
     a.doi ? el("dc:identifier", `https://doi.org/${a.doi}`) : "",
     el("dc:source", sourceCitation(a)),
@@ -147,10 +150,10 @@ export function openaire(a: PublicArticle): string {
       el("datacite:nameIdentifier", JOURNAL.publisherRor, ` nameIdentifierScheme="ROR" schemeURI="https://ror.org"`)
     }</datacite:contributor></datacite:contributors>`,
     funding ? `<oaire:fundingReferences>${funding}</oaire:fundingReferences>` : "",
-    // The plain metadata page is a second stable address of the same record; with a DOI the landing page is one too.
+    // Retain the interactive article page as an alternate address.
     `<datacite:alternateIdentifiers>${
-      a.doi ? el("datacite:alternateIdentifier", a.landingPageUrl, ` alternateIdentifierType="URL"`) : ""
-    }${el("datacite:alternateIdentifier", a.metadataPageUrl, ` alternateIdentifierType="URL"`)}</datacite:alternateIdentifiers>`,
+      el("datacite:alternateIdentifier", a.landingPageUrl, ` alternateIdentifierType="URL"`)
+    }${a.doi ? el("datacite:alternateIdentifier", a.metadataPageUrl, ` alternateIdentifierType="URL"`) : ""}</datacite:alternateIdentifiers>`,
     related ? `<datacite:relatedIdentifiers>${related}</datacite:relatedIdentifiers>` : "",
     `<datacite:dates>${el("datacite:date", a.publicationDate, ` dateType="Issued"`)}</datacite:dates>`,
     el("dc:language", a.language === JOURNAL.language ? JOURNAL.languageIso6393 : a.language),
@@ -160,7 +163,7 @@ export function openaire(a: PublicArticle): string {
     a.pdfUrl ? el("dc:format", "application/pdf") : "",
     a.doi
       ? el("datacite:identifier", a.doi, ` identifierType="DOI"`)
-      : el("datacite:identifier", a.landingPageUrl, ` identifierType="URL"`),
+      : el("datacite:identifier", a.metadataPageUrl, ` identifierType="URL"`),
     el("datacite:rights", "open access", ` rightsURI="${OPEN_ACCESS_URI}"`),
     el("dc:source", sourceCitation(a)),
     el("dc:source", `ISSN ${JOURNAL.issn}`),

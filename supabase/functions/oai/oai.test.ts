@@ -78,7 +78,7 @@ Deno.test("protocol errors use the codes the specification defines", () => {
 
 Deno.test("the internal article ID is never emitted as a DOI", () => {
   const xml = ask("verb=GetRecord&identifier=oai:marinenotesjournal.com:MNJ-2026-001&metadataPrefix=oai_openaire");
-  assertStringIncludes(xml, '<datacite:identifier identifierType="URL">https://www.marinenotesjournal.com/doi/MNJ-2026-001</datacite:identifier>');
+  assertStringIncludes(xml, '<datacite:identifier identifierType="URL">https://www.marinenotesjournal.com/articles/MNJ-2026-001.html</datacite:identifier>');
   assert(!xml.includes('identifierType="DOI"'));
   assert(!xml.includes("doi.org"));
 });
@@ -107,6 +107,23 @@ Deno.test("printed keywords become subjects in both public metadata formats", ()
   }
 });
 
+Deno.test("Dublin Core exposes a script-free article page and the direct PDF as its second identifier", () => {
+  const xml = ask("verb=GetRecord&identifier=oai:marinenotesjournal.com:MNJ-2026-001&metadataPrefix=oai_dc");
+  const identifiers = [...xml.matchAll(/<dc:identifier>([^<]+)<\/dc:identifier>/g)].map((m) => m[1]);
+  assertEquals(identifiers, [articles[0].metadataPageUrl, articles[0].pdfUrl, articles[0].landingPageUrl]);
+  assertStringIncludes(xml, `<dc:relation>${articles[0].pdfUrl}</dc:relation>`);
+});
+
+Deno.test("missing PDFs and affiliations are not invented", () => {
+  const [article] = toPublicArticles([raw(1, { pdfUrl: null })]);
+  const dc = handleOai(new URLSearchParams("verb=ListRecords&metadataPrefix=oai_dc"), [article], { baseUrl, now });
+  assertEquals([...dc.matchAll(/<dc:identifier>/g)].length, 2);
+  assert(!dc.includes("application/pdf"));
+  const oa = handleOai(new URLSearchParams("verb=ListRecords&metadataPrefix=oai_openaire"), [article], { baseUrl, now });
+  assert(!oa.includes("datacite:affiliation"));
+  assert(!oa.includes("oaire:file"));
+});
+
 Deno.test("openaire records carry only recommended fields the published record supports", () => {
   const [withFiles] = toPublicArticles([raw(1, {
     pages: "8-25",
@@ -117,7 +134,7 @@ Deno.test("openaire records carry only recommended fields the published record s
     [withFiles],
     { baseUrl, now },
   );
-  assertStringIncludes(xml, '<datacite:alternateIdentifier alternateIdentifierType="URL">https://www.marinenotesjournal.com/articles/MNJ-2026-001.html</datacite:alternateIdentifier>');
+  assertStringIncludes(xml, '<datacite:alternateIdentifier alternateIdentifierType="URL">https://www.marinenotesjournal.com/doi/MNJ-2026-001</datacite:alternateIdentifier>');
   assertStringIncludes(xml, '<datacite:relatedIdentifier relatedIdentifierType="ISSN" relationType="IsPartOf">2979-8841</datacite:relatedIdentifier>');
   assertStringIncludes(xml, 'relationType="IsSupplementedBy">https://www.marinenotesjournal.com/manuscripts/2027/supplementary/S1.pdf<');
   assertStringIncludes(xml, "<datacite:size>18 pages</datacite:size>");

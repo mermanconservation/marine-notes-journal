@@ -9,6 +9,7 @@ export interface UnifiedArticle {
   title: string;
   authors: string;
   orcidIds?: string[];
+  affiliations?: string[];
   type: string;
   publicationDate: string;
   pdfUrl: string;
@@ -28,6 +29,7 @@ function mapStaticArticles(): UnifiedArticle[] {
     title: a.title,
     authors: a.authors,
     orcidIds: a.orcidIds,
+    affiliations: a.affiliations,
     type: a.type,
     publicationDate: a.publicationDate,
     pdfUrl: a.pdfUrl,
@@ -56,6 +58,7 @@ async function fetchDbArticles(): Promise<UnifiedArticle[]> {
     title: a.title,
     authors: a.authors,
     orcidIds: a.orcid_ids || [],
+    affiliations: Array.isArray(a.affiliations) ? a.affiliations : undefined,
     type: a.type,
     publicationDate: a.publication_date,
     pdfUrl: a.pdf_url || "",

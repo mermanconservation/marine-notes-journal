@@ -5,6 +5,10 @@
       "doi": "MNJ-2026-001",
       "title": "Unusual 2025 interactions of Iberian Orcinus orca with sailing vessels: behaviour patterns and conservation responses",
       "authors": "Dr. Maria Fernanda Silva",
+      "affiliations": [
+        "Individual Researcher, Portugal"
+      ],
+      "metadataUpdated": "2026-12-22",
       "orcidIds": [],
       "type": "Conservation News",
       "publicationDate": "2026-01-01",
@@ -32,6 +36,10 @@
       "doi": "MNJ-2026-002",
       "title": "The Environmental Risks of a Floating LNG Terminal in the Pagasetic Gulf",
       "authors": "Christos Taklis",
+      "affiliations": [
+        "Merman Conservation Expeditions Ltd, Edinburgh, UK"
+      ],
+      "metadataUpdated": "2026-12-22",
       "orcidIds": [],
       "type": "Technical Report / Risk Assessment",
       "publicationDate": "2026-01-01",
@@ -60,6 +68,10 @@
       "doi": "MNJ-2026-003",
       "title": "Juvenile Humpback Whale Recorded in the Pagasetic Gulf, Greece",
       "authors": "Christos Taklis",
+      "affiliations": [
+        "Merman Conservation Expeditions Ltd, Edinburgh, Scotland"
+      ],
+      "metadataUpdated": "2026-12-22",
       "orcidIds": [
         "0000-0001-9181-0292"
       ],
@@ -82,6 +94,10 @@
       "doi": "MNJ-2026-004",
       "title": "Nudibranch Diversity of South-East Pelion, Greece: An Eight-Year Citizen Science and Field Research Record (2017–2025)",
       "authors": "Christos Taklis",
+      "affiliations": [
+        "Merman Conservation Expeditions Ltd, Edinburgh, Scotland; BiodiversityGR, Greece"
+      ],
+      "metadataUpdated": "2026-12-22",
       "orcidIds": [
         "0000-0001-9181-0292"
       ],
@@ -106,6 +122,10 @@
       "doi": "MNJ-2026-005",
       "title": "Shark Sightings and Strandings Along the UK South Coast and Adjacent Waters, January 2025–June 2026: An Observational Compilation from Citizen Science and Media Reports",
       "authors": "Oliver Taylor",
+      "affiliations": [
+        "Southampton, UK"
+      ],
+      "metadataUpdated": "2026-12-22",
       "orcidIds": [],
       "type": "Observational Reports",
       "publicationDate": "2026-06-29",
@@ -130,6 +150,10 @@
       "doi": "MNJ-2026-006",
       "title": "First documented occurrence and evidence of local establishment of the non-indigenous crab Percnon gibbesi at Theotokos, southeastern Pelion, Greece",
       "authors": "Christos Taklis",
+      "affiliations": [
+        "Merman Conservation Expeditions Ltd, United Kingdom"
+      ],
+      "metadataUpdated": "2026-12-22",
       "orcidIds": [
         "0000-0001-9181-0292"
       ],
@@ -155,6 +179,14 @@
       "doi": "MNJ-2026-007",
       "title": "Opportunistic Relocation of Massive Coral Colonies in the Arabian Gulf: Survival Outcomes from a Coastal Development Mitigation Case Report",
       "authors": "Diego Lozano-Cortés, Riaan van der Merwe, Ali Alshafie, Karuppasamy Manikandan, Sudhanshu Dixit",
+      "affiliations": [
+        "Environmental Protection Department, Saudi Aramco, Dhahran 31311, Saudi Arabia",
+        "Environmental Protection Department, Saudi Aramco, Dhahran 31311, Saudi Arabia",
+        "Environmental Protection Department, Saudi Aramco, Dhahran 31311, Saudi Arabia",
+        "Applied Research Center for Environment and Marine Studies, Research & Innovation, King Fahd University of Petroleum and Minerals, Dhahran 31261, Saudi Arabia",
+        "Applied Research Center for Environment and Marine Studies, Research & Innovation, King Fahd University of Petroleum and Minerals, Dhahran 31261, Saudi Arabia"
+      ],
+      "metadataUpdated": "2026-12-22",
       "orcidIds": [
         "0000-0002-7046-7955",
         "0000-0001-9035-562X",
@@ -186,6 +218,11 @@
       "doi": "MNJ-2026-008",
       "title": "Citizen-science recording during UK National Marine Week 2026: a descriptive analysis of an iNaturalist export",
       "authors": "Christos Taklis, Oliver Taylor",
+      "affiliations": [
+        "Merman Conservation Expeditions Ltd, United Kingdom",
+        "University of Southampton, United Kingdom"
+      ],
+      "metadataUpdated": "2026-12-22",
       "orcidIds": [
         "0000-0001-9181-0292"
       ],

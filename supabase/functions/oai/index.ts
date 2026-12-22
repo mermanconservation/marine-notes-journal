@@ -10,7 +10,7 @@ async function databaseArticles(): Promise<RawArticle[]> {
   try {
     const key = Deno.env.get("SUPABASE_ANON_KEY")!;
     const response = await fetch(
-      `${Deno.env.get("SUPABASE_URL")}/rest/v1/articles?select=doi,external_doi,title,authors,orcid_ids,type,publication_date,pdf_url,volume,issue,abstract,pages&order=id.asc`,
+      `${Deno.env.get("SUPABASE_URL")}/rest/v1/articles?select=doi,external_doi,title,authors,orcid_ids,type,publication_date,pdf_url,volume,issue,abstract,pages,supplementary_files&order=id.asc`,
       { headers: { apikey: key, Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(5000) },
     );
     if (!response.ok) return [];
@@ -28,6 +28,7 @@ async function databaseArticles(): Promise<RawArticle[]> {
       issue: r.issue as string,
       abstract: r.abstract as string,
       pages: r.pages as string | null,
+      supplementaryFiles: r.supplementary_files as { name?: string; url?: string }[] | null,
     }));
   } catch {
     return [];

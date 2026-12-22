@@ -73,6 +73,13 @@ function sourceCitation(a: PublicArticle): string {
   return `${JOURNAL.title}; Vol. ${a.volume} No. ${a.issue}${pages}`;
 }
 
+/** Number of pages, only when the published page range is numeric. */
+export function pageCount(a: PublicArticle): number | undefined {
+  const first = Number(a.firstPage);
+  const last = Number(a.lastPage ?? a.firstPage);
+  return Number.isInteger(first) && Number.isInteger(last) && first > 0 && last >= first ? last - first + 1 : undefined;
+}
+
 export function dublinCore(a: PublicArticle): string {
   return [
     `<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">`,
@@ -114,13 +121,20 @@ export function openaire(a: PublicArticle): string {
     }</oaire:fundingReference>`
   ).join("");
 
-  const related = a.references.flatMap((r) =>
-    r.doi
-      ? [el("datacite:relatedIdentifier", r.doi, ` relatedIdentifierType="DOI" relationType="References"`)]
-      : r.url
-      ? [el("datacite:relatedIdentifier", r.url, ` relatedIdentifierType="URL" relationType="References"`)]
-      : []
-  ).join("");
+  const related = [
+    el("datacite:relatedIdentifier", JOURNAL.issn, ` relatedIdentifierType="ISSN" relationType="IsPartOf"`),
+    ...a.supplementaryFiles.map((f) =>
+      el("datacite:relatedIdentifier", f.url, ` relatedIdentifierType="URL" relationType="IsSupplementedBy"`)
+    ),
+    ...a.references.flatMap((r) =>
+      r.doi
+        ? [el("datacite:relatedIdentifier", r.doi, ` relatedIdentifierType="DOI" relationType="References"`)]
+        : r.url
+        ? [el("datacite:relatedIdentifier", r.url, ` relatedIdentifierType="URL" relationType="References"`)]
+        : []
+    ),
+  ].join("");
+  const pages = pageCount(a);
 
   const type = resourceType(a.articleType);
   return [
@@ -133,11 +147,10 @@ export function openaire(a: PublicArticle): string {
       el("datacite:nameIdentifier", JOURNAL.publisherRor, ` nameIdentifierScheme="ROR" schemeURI="https://ror.org"`)
     }</datacite:contributor></datacite:contributors>`,
     funding ? `<oaire:fundingReferences>${funding}</oaire:fundingReferences>` : "",
-    a.doi
-      ? `<datacite:alternateIdentifiers>${
-        el("datacite:alternateIdentifier", a.landingPageUrl, ` alternateIdentifierType="URL"`)
-      }</datacite:alternateIdentifiers>`
-      : "",
+    // The plain metadata page is a second stable address of the same record; with a DOI the landing page is one too.
+    `<datacite:alternateIdentifiers>${
+      a.doi ? el("datacite:alternateIdentifier", a.landingPageUrl, ` alternateIdentifierType="URL"`) : ""
+    }${el("datacite:alternateIdentifier", a.metadataPageUrl, ` alternateIdentifierType="URL"`)}</datacite:alternateIdentifiers>`,
     related ? `<datacite:relatedIdentifiers>${related}</datacite:relatedIdentifiers>` : "",
     `<datacite:dates>${el("datacite:date", a.publicationDate, ` dateType="Issued"`)}</datacite:dates>`,
     el("dc:language", a.language === JOURNAL.language ? JOURNAL.languageIso6393 : a.language),
@@ -155,6 +168,7 @@ export function openaire(a: PublicArticle): string {
       ? `<datacite:subjects>${a.keywords.map((k) => el("datacite:subject", k)).join("")}</datacite:subjects>`
       : "",
     el("oaire:licenseCondition", JOURNAL.licenseName, ` startDate="${a.publicationDate}" uri="${JOURNAL.licenseUrl}"`),
+    pages ? `<datacite:sizes>${el("datacite:size", `${pages} ${pages === 1 ? "page" : "pages"}`)}</datacite:sizes>` : "",
     a.pdfUrl
       ? el("oaire:file", a.pdfUrl, ` accessRightsURI="${OPEN_ACCESS_URI}" mimeType="application/pdf" objectType="fulltext"`)
       : "",
@@ -164,6 +178,7 @@ export function openaire(a: PublicArticle): string {
     el("oaire:citationStartPage", a.firstPage),
     el("oaire:citationEndPage", a.lastPage),
     el("oaire:version", "VoR", ` uri="${VERSION_OF_RECORD_URI}"`),
+    el("dcterms:audience", "Researchers"),
     `</oaire:resource>`,
   ].filter(Boolean).join("");
 }

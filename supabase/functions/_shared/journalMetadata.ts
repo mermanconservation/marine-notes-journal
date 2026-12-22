@@ -37,6 +37,7 @@ export interface RawArticle {
   language?: string | null;
   funding?: { funderName: string; awardNumber?: string; funderIdentifier?: string }[] | null;
   references?: { text?: string; doi?: string; url?: string }[] | null;
+  supplementaryFiles?: { name?: string; url?: string }[] | null;
 }
 
 export interface PublicAuthor {
@@ -67,6 +68,8 @@ export interface PublicArticle {
   pdfUrl?: string;
   funding: { funderName: string; awardNumber?: string; funderIdentifier?: string }[];
   references: { text?: string; doi?: string; url?: string }[];
+  /** Published supplementary files, with absolute public addresses. */
+  supplementaryFiles: { name: string; url: string }[];
 }
 
 const ORCID = /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/;
@@ -135,6 +138,9 @@ export function toPublicArticle(raw: RawArticle): PublicArticle | null {
     ...(raw.pdfUrl ? { pdfUrl: absoluteUrl(raw.pdfUrl) } : {}),
     funding: (raw.funding ?? []).filter((f) => f?.funderName?.trim()),
     references: (raw.references ?? []).filter((r) => r && (r.text || r.doi || r.url)),
+    supplementaryFiles: (raw.supplementaryFiles ?? [])
+      .filter((f) => f?.url?.trim())
+      .map((f) => ({ name: (f.name ?? "").trim() || "Supplementary file", url: absoluteUrl(f.url!.trim()) })),
   };
 }
 

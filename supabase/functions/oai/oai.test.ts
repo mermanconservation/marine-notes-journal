@@ -91,3 +91,31 @@ Deno.test("a registered DOI and ORCID are emitted, and markup in text is escaped
   assertEquals([...xml.matchAll(/nameIdentifierScheme="ORCID"/g)].length, 1);
   assertStringIncludes(xml, "Article 1 &lt;on&gt; &quot;reefs&quot; &amp; seagrass");
 });
+
+Deno.test("openaire records carry only recommended fields the published record supports", () => {
+  const [withFiles] = toPublicArticles([raw(1, {
+    pages: "8-25",
+    supplementaryFiles: [{ name: "Table S1", url: "/manuscripts/2027/supplementary/S1.pdf" }],
+  })]);
+  const xml = handleOai(
+    new URLSearchParams("verb=GetRecord&metadataPrefix=oai_openaire&identifier=oai:marinenotesjournal.com:MNJ-2026-001"),
+    [withFiles],
+    { baseUrl, now },
+  );
+  assertStringIncludes(xml, '<datacite:alternateIdentifier alternateIdentifierType="URL">https://www.marinenotesjournal.com/articles/MNJ-2026-001.html</datacite:alternateIdentifier>');
+  assertStringIncludes(xml, '<datacite:relatedIdentifier relatedIdentifierType="ISSN" relationType="IsPartOf">2979-8841</datacite:relatedIdentifier>');
+  assertStringIncludes(xml, 'relationType="IsSupplementedBy">https://www.marinenotesjournal.com/manuscripts/2027/supplementary/S1.pdf<');
+  assertStringIncludes(xml, "<datacite:size>18 pages</datacite:size>");
+  // No keywords or funding are stored, so neither is emitted.
+  assert(!xml.includes("datacite:subject"));
+  assert(!xml.includes("fundingReference"));
+
+  const [noPages] = toPublicArticles([raw(2, { pages: "e12" })]);
+  const bare = handleOai(
+    new URLSearchParams("verb=GetRecord&metadataPrefix=oai_openaire&identifier=oai:marinenotesjournal.com:MNJ-2026-002"),
+    [noPages],
+    { baseUrl, now },
+  );
+  assert(!bare.includes("datacite:size"));
+  assert(!bare.includes("IsSupplementedBy"));
+});

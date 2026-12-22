@@ -39,6 +39,7 @@
       "pdfUrl": "https://www.marinenotesjournal.com/manuscripts/2026/vol1-iss1-Unusual-2025-interactions-of-Iberian-Orcinus-orca-with-sailing-vessels-behaviour-patterns-and-conservation-responses.pdf",
       "funding": [],
       "references": [],
+      "supplementaryFiles": [],
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "openAccess": true,
       "journal": "Marine Notes Journal",
@@ -69,6 +70,7 @@
       "pdfUrl": "https://www.marinenotesjournal.com/manuscripts/2026/vol1-iss1-The-Environmental-Risks-of-a-Floating-LNG-Terminal-in-the-Pagasetic-Gulf.pdf",
       "funding": [],
       "references": [],
+      "supplementaryFiles": [],
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "openAccess": true,
       "journal": "Marine Notes Journal",
@@ -100,6 +102,7 @@
       "pdfUrl": "https://www.marinenotesjournal.com/manuscripts/2026/vol1-iss1-Juvenile-Humpback-Whale-Recorded-in-the-Pagasetic-Gulf-Greece.pdf",
       "funding": [],
       "references": [],
+      "supplementaryFiles": [],
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "openAccess": true,
       "journal": "Marine Notes Journal",
@@ -131,6 +134,7 @@
       "pdfUrl": "https://www.marinenotesjournal.com/manuscripts/2026/vol1-iss1-nudibranch-diversity-of-south-east-pelion-greece-an-eight-year-citizen-science-and-field-research-record-2017-2025.pdf",
       "funding": [],
       "references": [],
+      "supplementaryFiles": [],
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "openAccess": true,
       "journal": "Marine Notes Journal",
@@ -161,6 +165,7 @@
       "pdfUrl": "https://www.marinenotesjournal.com/manuscripts/2026/vol1-iss1-shark-sightings-strandings-uk-south-coast-2025-2026.pdf",
       "funding": [],
       "references": [],
+      "supplementaryFiles": [],
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "openAccess": true,
       "journal": "Marine Notes Journal",
@@ -192,6 +197,7 @@
       "pdfUrl": "https://www.marinenotesjournal.com/manuscripts/2027/vol2-iss1-percnon-gibbesi-theotokos-southeastern-pelion-greece.pdf",
       "funding": [],
       "references": [],
+      "supplementaryFiles": [],
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "openAccess": true,
       "journal": "Marine Notes Journal",
@@ -238,6 +244,16 @@
       "pdfUrl": "https://www.marinenotesjournal.com/manuscripts/2027/vol2-iss1-opportunistic-relocation-of-massive-coral-colonies-arabian-gulf.pdf",
       "funding": [],
       "references": [],
+      "supplementaryFiles": [
+        {
+          "name": "Supplementary Table S1",
+          "url": "https://www.marinenotesjournal.com/manuscripts/2027/supplementary/MNJ-2026-007-Supplementary-Table-S1.pdf"
+        },
+        {
+          "name": "Supplementary Table S2",
+          "url": "https://www.marinenotesjournal.com/manuscripts/2027/supplementary/MNJ-2026-007-Supplementary-Table-S2.pdf"
+        }
+      ],
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "openAccess": true,
       "journal": "Marine Notes Journal",
@@ -272,6 +288,24 @@
       "pdfUrl": "https://www.marinenotesjournal.com/manuscripts/2027/vol2-iss1-citizen-science-recording-uk-national-marine-week-2026.pdf",
       "funding": [],
       "references": [],
+      "supplementaryFiles": [
+        {
+          "name": "1796073069371-daily_summary.csv",
+          "url": "https://www.marinenotesjournal.com/manuscripts/2027/supplementary/MNJ-2026-008-1-1796073069371-daily_summary.csv"
+        },
+        {
+          "name": "1796073069710-Figure_1_daily_observations.png",
+          "url": "https://www.marinenotesjournal.com/manuscripts/2027/supplementary/MNJ-2026-008-2-1796073069710-Figure_1_daily_observations.png"
+        },
+        {
+          "name": "1796073070428-Figure_2_group_quality.png",
+          "url": "https://www.marinenotesjournal.com/manuscripts/2027/supplementary/MNJ-2026-008-3-1796073070428-Figure_2_group_quality.png"
+        },
+        {
+          "name": "1796073071036-marine_group_summary.csv",
+          "url": "https://www.marinenotesjournal.com/manuscripts/2027/supplementary/MNJ-2026-008-4-1796073071036-marine_group_summary.csv"
+        }
+      ],
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "openAccess": true,
       "journal": "Marine Notes Journal",

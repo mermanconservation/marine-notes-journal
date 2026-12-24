@@ -45,6 +45,7 @@
 - [x] Display recorded article views and PDF downloads beneath manuscripts on the homepage, archive, issue and article pages; verified per-article counts, missing/error states, visit and download refresh, and phone layout with controlled test data. All 33 regression tests passed.
 
 # Indexing directory
-- [ ] Add confirmed OpenAlex profile and a public Indexing and Abstracting page.
-- [ ] Add administrator-managed index entries, official logo links and sourced metrics, preserving registered versus indexed status.
-- [ ] Verify access rules, saved entries and public display.
+- [x] Add confirmed OpenAlex profile and a public Indexing and Abstracting page.
+- [x] Add administrator-managed index entries, official logo links and sourced metrics, preserving registered versus indexed status.
+- [x] Verify public profiles, live automatic metrics, administrator create/edit/delete/reload, signed-out and non-administrator restrictions, sourced zero metrics and phone layout using a temporary test account; all 37 regression tests pass.
+- [x] Connect automatic OpenAlex source metrics; show other indexes as awaiting a provider-specific connection rather than claiming arbitrary integrations exist.

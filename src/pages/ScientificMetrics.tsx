@@ -62,6 +62,7 @@ const ScientificMetrics = () => {
 
   return (
     <div className="container mx-auto max-w-5xl px-4 py-12">
+      <Link to="/indexing" className="mb-6 inline-block text-primary underline">Journal indexing profiles and automatic metrics</Link>
       <Helmet>
         <title>Scientific metrics | Marine Notes Journal</title>
         <meta

@@ -94,7 +94,7 @@ const MetricsIntegrations = () => {
           Scientific metrics and open metadata
         </CardTitle>
         <p className="text-sm text-muted-foreground">
-          All external integrations are off until you switch them on. None of them requires payment. Figures appear on
+          Citation and usage integrations are off until you switch them on. OpenAlex journal-level metrics on the indexing page are checked automatically. None of these connections requires payment. Figures appear on
           the public Scientific metrics page only once a source reports them.
         </p>
       </CardHeader>

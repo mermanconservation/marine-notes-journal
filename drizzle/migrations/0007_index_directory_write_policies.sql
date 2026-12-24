@@ -1,0 +1,4 @@
+DROP POLICY "Administrators manage index directory" ON public.journal_indexes;
+CREATE POLICY "Administrators insert indexes" ON public.journal_indexes FOR INSERT TO authenticated WITH CHECK ((SELECT public.has_role((SELECT auth.uid()),'admin')));
+CREATE POLICY "Administrators update indexes" ON public.journal_indexes FOR UPDATE TO authenticated USING ((SELECT public.has_role((SELECT auth.uid()),'admin'))) WITH CHECK ((SELECT public.has_role((SELECT auth.uid()),'admin')));
+CREATE POLICY "Administrators delete indexes" ON public.journal_indexes FOR DELETE TO authenticated USING ((SELECT public.has_role((SELECT auth.uid()),'admin')));

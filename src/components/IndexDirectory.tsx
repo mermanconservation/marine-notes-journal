@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { useJournalIndexes } from "@/hooks/useJournalIndexes";
 import { openAlexIndex, metricText, type JournalIndex } from "@/lib/journalIndexes";
 import { formatDate } from "@/lib/utils";
+import AutomaticIndexMetrics from "@/components/AutomaticIndexMetrics";
 
 function IndexLogo({ entry }: { entry: JournalIndex }) {
   const [failed, setFailed] = useState(false);
@@ -23,7 +24,7 @@ export default function IndexDirectory({ compact = false }: { compact?: boolean 
         <CardContent className="space-y-4">
           <p className="text-muted-foreground">{entry.description}</p>
           <a href={entry.profile_url} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline">View journal profile<span className="sr-only"> in {entry.name}</span></a>
-          {!compact && <div className="rounded-md border p-4"><p className="text-sm text-muted-foreground">{entry.metric_label || "Verified external metrics"}</p><p className="text-xl font-semibold">{metricText(entry)}</p>{entry.metric_value !== null && entry.metric_checked_on && <p className="mt-2 text-sm text-muted-foreground">Checked {formatDate(entry.metric_checked_on)} · <a className="underline" href={entry.metric_source_url} target="_blank" rel="noopener noreferrer">Metric source</a></p>}</div>}
+          {!compact && entry.slug === "openalex" && entry.profile_url === openAlexIndex.profile_url && entry.status === "indexed" ? <AutomaticIndexMetrics /> : !compact && <div className="rounded-md border p-4"><p className="mb-2 text-sm text-muted-foreground">Automatic connection not yet configured for this index.</p><p className="text-sm text-muted-foreground">{entry.metric_label || "Verified external metrics"}</p><p className="text-xl font-semibold">{metricText(entry)}</p>{entry.metric_value !== null && entry.metric_checked_on && <p className="mt-2 text-sm text-muted-foreground">Checked {formatDate(entry.metric_checked_on)} · <a className="underline" href={entry.metric_source_url} target="_blank" rel="noopener noreferrer">Metric source</a></p>}</div>}
         </CardContent>
       </Card>)}
     </div>

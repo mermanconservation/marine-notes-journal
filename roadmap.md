@@ -49,3 +49,6 @@
 - [x] Add administrator-managed index entries, official logo links and sourced metrics, preserving registered versus indexed status.
 - [x] Verify public profiles, live automatic metrics, administrator create/edit/delete/reload, signed-out and non-administrator restrictions, sourced zero metrics and phone layout using a temporary test account; all 37 regression tests pass.
 - [x] Connect automatic OpenAlex source metrics; show other indexes as awaiting a provider-specific connection rather than claiming arbitrary integrations exist.
+
+# Author names in indexing metadata
+- [ ] Remove academic titles from machine-readable author names (OpenAlex recommendation, 24/12/2026). Prepared and tested; waits on the publisher's approval of the diff in Files (`author-name-correction/`) before it is applied, deployed and published.

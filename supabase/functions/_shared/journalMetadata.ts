@@ -96,6 +96,23 @@ function day(value?: string | null): string | undefined {
   return DAY.test(text) && !Number.isNaN(Date.parse(text)) ? text : undefined;
 }
 
+// "Dr"/"Prof" need a full stop or a space after them, so names such as "Drew" stay whole.
+const LEADING_HONORIFIC = /^(?:(?:dr|prof)(?:\.(?!-)\s*|\s+)|(?:doctor|professor)\s+)/i;
+
+/**
+ * Removes leading academic titles from an author name for machine-readable metadata.
+ * The published byline is never changed; only the public record uses this form.
+ */
+export function normalizeAuthorName(name: string): string {
+  let result = name.trim();
+  while (LEADING_HONORIFIC.test(result)) {
+    const rest = result.replace(LEADING_HONORIFIC, "");
+    if (!rest) break;
+    result = rest;
+  }
+  return result;
+}
+
 export function toPublicArticle(raw: RawArticle): PublicArticle | null {
   const publicationDate = day(raw.publicationDate);
   if (!raw.doi || !raw.title || !raw.authors || !publicationDate) return null;
@@ -105,7 +122,7 @@ export function toPublicArticle(raw: RawArticle): PublicArticle | null {
     const orcid = (raw.orcidIds?.[index] ?? "").trim();
     const affiliation = (raw.affiliations?.[index] ?? "").trim();
     return {
-      name,
+      name: normalizeAuthorName(name),
       ...(ORCID.test(orcid) ? { orcid } : {}),
       ...(affiliation ? { affiliation } : {}),
     };

@@ -16,42 +16,6 @@
   "articleCount": 8,
   "articles": [
     {
-      "articleId": "MNJ-2026-001",
-      "oaiIdentifier": "oai:marinenotesjournal.com:MNJ-2026-001",
-      "title": "Unusual 2025 interactions of Iberian Orcinus orca with sailing vessels: behaviour patterns and conservation responses",
-      "authors": [
-        {
-          "name": "Dr. Maria Fernanda Silva",
-          "affiliation": "Individual Researcher, Portugal"
-        }
-      ],
-      "abstract": "During 2025, the Iberian killer whale (Orcinus orca) population exhibited an ongoing pattern of interactions with sailing boats, mainly along the Portuguese Atlantic coast and Strait of Gibraltar. This report provides an updated overview of incidents recorded from January to October 2025, analysing their geographic distribution, frequency, and behavioural characteristics. The study explores possible motivations, cultural transmission, and management strategies for both conservationists and mariners.",
-      "keywords": [
-        "Killer whale",
-        "Orcinus orca",
-        "incidents"
-      ],
-      "articleType": "Conservation News",
-      "language": "en",
-      "publicationDate": "2026-01-01",
-      "datestamp": "2026-12-22",
-      "volume": "1",
-      "issue": "1",
-      "firstPage": "1",
-      "lastPage": "5",
-      "landingPageUrl": "https://www.marinenotesjournal.com/doi/MNJ-2026-001",
-      "metadataPageUrl": "https://www.marinenotesjournal.com/articles/MNJ-2026-001.html",
-      "pdfUrl": "https://www.marinenotesjournal.com/manuscripts/2026/vol1-iss1-Unusual-2025-interactions-of-Iberian-Orcinus-orca-with-sailing-vessels-behaviour-patterns-and-conservation-responses.pdf",
-      "funding": [],
-      "references": [],
-      "supplementaryFiles": [],
-      "license": "https://creativecommons.org/licenses/by/4.0/",
-      "openAccess": true,
-      "journal": "Marine Notes Journal",
-      "issn": "2979-8841",
-      "publisher": "Merman Conservation Expeditions Ltd"
-    },
-    {
       "articleId": "MNJ-2026-002",
       "oaiIdentifier": "oai:marinenotesjournal.com:MNJ-2026-002",
       "title": "The Environmental Risks of a Floating LNG Terminal in the Pagasetic Gulf",
@@ -359,6 +323,42 @@
           "url": "https://www.marinenotesjournal.com/manuscripts/2027/supplementary/MNJ-2026-008-4-1796073071036-marine_group_summary.csv"
         }
       ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "openAccess": true,
+      "journal": "Marine Notes Journal",
+      "issn": "2979-8841",
+      "publisher": "Merman Conservation Expeditions Ltd"
+    },
+    {
+      "articleId": "MNJ-2026-001",
+      "oaiIdentifier": "oai:marinenotesjournal.com:MNJ-2026-001",
+      "title": "Unusual 2025 interactions of Iberian Orcinus orca with sailing vessels: behaviour patterns and conservation responses",
+      "authors": [
+        {
+          "name": "Maria Fernanda Silva",
+          "affiliation": "Individual Researcher, Portugal"
+        }
+      ],
+      "abstract": "During 2025, the Iberian killer whale (Orcinus orca) population exhibited an ongoing pattern of interactions with sailing boats, mainly along the Portuguese Atlantic coast and Strait of Gibraltar. This report provides an updated overview of incidents recorded from January to October 2025, analysing their geographic distribution, frequency, and behavioural characteristics. The study explores possible motivations, cultural transmission, and management strategies for both conservationists and mariners.",
+      "keywords": [
+        "Killer whale",
+        "Orcinus orca",
+        "incidents"
+      ],
+      "articleType": "Conservation News",
+      "language": "en",
+      "publicationDate": "2026-01-01",
+      "datestamp": "2026-12-24",
+      "volume": "1",
+      "issue": "1",
+      "firstPage": "1",
+      "lastPage": "5",
+      "landingPageUrl": "https://www.marinenotesjournal.com/doi/MNJ-2026-001",
+      "metadataPageUrl": "https://www.marinenotesjournal.com/articles/MNJ-2026-001.html",
+      "pdfUrl": "https://www.marinenotesjournal.com/manuscripts/2026/vol1-iss1-Unusual-2025-interactions-of-Iberian-Orcinus-orca-with-sailing-vessels-behaviour-patterns-and-conservation-responses.pdf",
+      "funding": [],
+      "references": [],
+      "supplementaryFiles": [],
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "openAccess": true,
       "journal": "Marine Notes Journal",

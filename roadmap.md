@@ -51,4 +51,4 @@
 - [x] Connect automatic OpenAlex source metrics; show other indexes as awaiting a provider-specific connection rather than claiming arbitrary integrations exist.
 
 # Author names in indexing metadata
-- [ ] Remove academic titles from machine-readable author names (OpenAlex recommendation, 24/12/2026). Prepared and tested; waits on the publisher's approval of the diff in Files (`author-name-correction/`) before it is applied, deployed and published.
+- [x] Remove academic titles from machine-readable author names (OpenAlex recommendation, 24/12/2026). Approved by the publisher; applied, regenerated and verified in both live harvesting formats, with visible bylines and PDFs unchanged.

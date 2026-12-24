@@ -43,6 +43,13 @@
       "when": 1797927915435,
       "tag": "0005_metrics_integrations_policy_performance",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798103850795,
+      "tag": "0006_journal_index_directory",
+      "breakpoints": true
     }
   ]
 }

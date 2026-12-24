@@ -167,6 +167,55 @@ export type Database = {
           },
         ]
       }
+      journal_indexes: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          logo_url: string
+          metric_checked_on: string | null
+          metric_label: string
+          metric_source_url: string
+          metric_value: number | null
+          name: string
+          profile_url: string
+          slug: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          logo_url?: string
+          metric_checked_on?: string | null
+          metric_label?: string
+          metric_source_url?: string
+          metric_value?: number | null
+          name: string
+          profile_url: string
+          slug: string
+          status: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          logo_url?: string
+          metric_checked_on?: string | null
+          metric_label?: string
+          metric_source_url?: string
+          metric_value?: number | null
+          name?: string
+          profile_url?: string
+          slug?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       journal_issues: {
         Row: {
           cover_url: string | null

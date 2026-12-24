@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { formatDate, formatDateTime } from "@/lib/utils";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -1479,6 +1479,7 @@ const AdminPanel = () => {
         <IndexingReadiness />
 
         <MetricsIntegrations />
+        <div className="mb-6"><Button asChild variant="outline"><Link to="/admin/indexes">Manage journal indexes and logos</Link></Button></div>
 
         {/* User Roles */}
         <Card>

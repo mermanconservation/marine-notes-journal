@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { Award, Globe, Users, BookOpen, Target, ArrowRight } from "lucide-react";
 import { useArticles } from "@/hooks/useArticles";
 import { journalStatistics } from "@/utils/journalStatistics";
+import IndexDirectory from "@/components/IndexDirectory";
 
 const About = () => {
   const { articles } = useArticles();
@@ -177,6 +178,8 @@ const About = () => {
               </Card>
             </div>
           </div>
+
+          <div className="mt-16"><IndexDirectory compact /></div>
 
           {/* Timeline */}
           <div className="mt-16">

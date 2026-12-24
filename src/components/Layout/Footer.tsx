@@ -47,6 +47,9 @@ const Footer = () => {
               <Link to="/metrics" className="block text-primary-foreground/80 hover:text-primary-foreground transition-colors">
                 Scientific metrics
               </Link>
+              <Link to="/indexing" className="block text-primary-foreground/80 hover:text-primary-foreground transition-colors">
+                Indexing and Abstracting
+              </Link>
               <Link to="/promote" className="block text-primary-foreground/80 hover:text-primary-foreground transition-colors">
                 Promote
               </Link>

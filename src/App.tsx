@@ -24,6 +24,8 @@ import Promote from "./pages/Promote";
 import ContentManager from "./pages/ContentManager";
 import AiEditorialModel from "./pages/AiEditorialModel";
 import ScientificMetrics from "./pages/ScientificMetrics";
+import Indexing from "./pages/Indexing";
+import IndexAdministration from "./pages/IndexAdministration";
 import Layout from "./components/Layout/Layout";
 import { AccessibilityProvider } from "./context/AccessibilityContext";
 
@@ -45,6 +47,8 @@ const App = () => (
             <Route path="/editorial-board" element={<EditorialBoard />} />
             <Route path="/ai-editorial-model" element={<AiEditorialModel />} />
             <Route path="/metrics" element={<ScientificMetrics />} />
+            <Route path="/indexing" element={<Indexing />} />
+            <Route path="/admin/indexes" element={<IndexAdministration />} />
             <Route path="/archive" element={<Archive />} />
             <Route path="/archive/:volume/:issue" element={<IssueDetail />} />
             <Route path="/contact" element={<Contact />} />

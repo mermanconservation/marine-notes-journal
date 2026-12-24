@@ -10,3 +10,4 @@
 - Generate the edge-function public catalog from the canonical article JSON alongside the sitemap before deployment; edge bundles cannot import frontend files.
 - Build every machine-readable article record (OAI-PMH, static metadata pages, JSON export, page tags) from the shared journalMetadata normaliser; separate builders drift and can present the internal article ID as a DOI.
 - Record usage only through the scientific-metrics function and its atomic database routine, and expose totals through the aggregate function; raw usage events stay unreadable so counts cannot be forged or traced to visitors.
+- Keep the index directory in Lovable Cloud with admin-only writes and an OpenAlex fallback in the public catalog; distinguish registration from indexing and require a source and date for metric values.

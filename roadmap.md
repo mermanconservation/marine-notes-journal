@@ -43,3 +43,8 @@
 
 # Manuscript usage counts
 - [x] Display recorded article views and PDF downloads beneath manuscripts on the homepage, archive, issue and article pages; verified per-article counts, missing/error states, visit and download refresh, and phone layout with controlled test data. All 33 regression tests passed.
+
+# Indexing directory
+- [ ] Add confirmed OpenAlex profile and a public Indexing and Abstracting page.
+- [ ] Add administrator-managed index entries, official logo links and sourced metrics, preserving registered versus indexed status.
+- [ ] Verify access rules, saved entries and public display.

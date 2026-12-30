@@ -1,11 +1,11 @@
 import { expect, test } from "bun:test";
 import { getManuscriptWordLimit, MANUSCRIPT_TYPES } from "../src/lib/manuscriptTypes";
 
-test("Briefing Paper is a submission choice with a 10,000-word main-review limit", () => {
+test("Briefing Paper is a 3–4 page submission choice without a word limit", () => {
   const briefing = MANUSCRIPT_TYPES.find((type) => type.value === "briefing-paper");
-  expect(briefing).toMatchObject({ label: "Briefing Paper", wordLimit: 10000 });
-  expect(getManuscriptWordLimit("briefing-paper")).toBe(10000);
-  expect(getManuscriptWordLimit("Briefing Paper")).toBe(10000);
+  expect(briefing).toMatchObject({ label: "Briefing Paper", wordLimit: null, pageLimit: "3–4 pages" });
+  expect(getManuscriptWordLimit("briefing-paper")).toBeNull();
+  expect(getManuscriptWordLimit("Briefing Paper")).toBeNull();
 });
 
 test("submission choices have unique values and labels", () => {

@@ -54,5 +54,5 @@
 - [x] Remove academic titles from machine-readable author names (OpenAlex recommendation, 24/12/2026). Approved by the publisher; applied, regenerated and verified in both live harvesting formats, with visible bylines and PDFs unchanged.
 # Briefing Papers
 - [x] Add Briefing Paper to author and editor submission forms, publishing categories and archive filters.
-- [x] Add automated review rules for literature synthesis, public accessibility, the 3–4 page non-technical summary and non-mandatory multi-author teams.
-- [x] Publisher confirmed the 10,000-word main-review limit on 30/12/2026, matching Review Articles.
+- [x] Add automated review rules for literature synthesis, public accessibility, the 3–4 page total length and non-mandatory multi-author teams.
+- [x] Publisher clarified on 30/12/2026 that 3–4 pages is the complete Briefing Paper length; removed the separate-summary and 10,000-word main-review rules.

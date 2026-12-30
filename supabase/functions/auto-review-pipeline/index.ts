@@ -240,10 +240,10 @@ ${sub.cover_letter ? `Cover Letter: ${sub.cover_letter}` : ""}`;
       LOVABLE_API_KEY,
       `You are a scope reviewer for Marine Notes Journal — a peer-reviewed open-access journal on marine biology, ecology, conservation, and ocean sciences.
 
-Accepted manuscript types and their word limits:
+Accepted manuscript types and their length limits:
 - Research Articles: Original research (max 8,000 words)
 - Review Articles: Comprehensive reviews (max 10,000 words)
-- Briefing Papers: Detailed, authoritative and publicly accessible syntheses of current literature on topics of wider public interest (max 10,000 words, plus a 3-4 page non-technical summary)
+- Briefing Papers: Detailed, authoritative and publicly accessible syntheses of current literature on topics of wider public interest (3-4 pages in total)
 - Short Communications: Brief reports (max 3,000 words)
 - Technical Reports / Risk Assessments: Comprehensive assessments of environmental risks and technical analyses of marine infrastructure projects and conservation challenges (max 5,000 words)
 - Conservation News: Updates, reports, and announcements on current conservation issues from the last 6 months (max 2,000 words)
@@ -352,9 +352,9 @@ TYPE-SPECIFIC RULES:
 - Must inform and promote discussion or debate on a topical, controversial or poorly understood subject
 - Must contain a detailed review of current literature and a synthesis of the field; do not require IMRAD structure
 - Must be accessible to specialists, non-specialists and the general public while remaining scientifically accurate
-- Must include or be accompanied by a 3-4 page non-technical summary; do not infer its presence from a file name or claim to have inspected it when full text is unavailable
+- The complete paper must be 3-4 pages long; this is the total length, not a separate non-technical summary
+- Do not infer page length from a file name or claim to have verified it when full text or reliable page information is unavailable
 - Typically authored by multiple people with contrasting expertise; this is encouraged, not a reason to reject a single-author manuscript
-- Max 10,000 words for the main review, excluding abstract, keywords, references and the non-technical summary
 
 **Short Communications:**
 - Brief reports of preliminary or limited findings

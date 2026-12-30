@@ -12,7 +12,7 @@ const AuthorGuidelines = () => {
       items: [
         "Research Articles: Original research (max 8,000 words)",
         "Review Articles: Comprehensive reviews (max 10,000 words)",
-        "Briefing Papers: Detailed, authoritative and accessible syntheses of current knowledge on topics of wider public interest (max 10,000 words, plus a 3–4 page non-technical summary)",
+        "Briefing Papers: Detailed, authoritative and accessible syntheses of current knowledge on topics of wider public interest (3–4 pages in total)",
         "Short Communications: Brief reports (max 3,000 words)",
         "Technical Reports / Risk Assessments: Comprehensive assessments of environmental risks and technical analyses of marine infrastructure projects and conservation challenges (max 5,000 words)",
         "Conservation News: Updates, reports, and announcements on current conservation issues from the last 6 months (max 2,000 words)",
@@ -41,9 +41,8 @@ const AuthorGuidelines = () => {
         "Present detailed, authoritative, peer-reviewed syntheses of current knowledge on selected topics of wider public interest in marine science",
         "Inform and promote discussion and debate on topical, controversial or poorly understood subjects in marine biology in its broadest sense",
         "Consist of a detailed review of current literature and a synthesis of the field; the IMRAD structure is not required",
-        "Include a 3–4 page non-technical summary with the submission, either within the manuscript or as a supplementary file",
-        "Are typically authored by multiple people with contrasting expertise; this is encouraged rather than mandatory",
-        "Maximum word count: 10,000 words for the main review, excluding abstract, keywords, references and the non-technical summary"
+        "Are 3–4 pages long in total; this applies to the complete paper, not a separate non-technical summary",
+        "Are typically authored by multiple people with contrasting expertise; this is encouraged rather than mandatory"
       ]
     },
     {

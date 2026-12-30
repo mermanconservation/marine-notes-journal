@@ -1,14 +1,15 @@
 export interface ManuscriptTypeOption {
   value: string;
   label: string;
-  wordLimit: number;
+  wordLimit: number | null;
+  pageLimit?: string;
 }
 
 /** Canonical submission choices shared by author, editor and publishing screens. */
 export const MANUSCRIPT_TYPES: ManuscriptTypeOption[] = [
   { value: "research-article", label: "Research Article", wordLimit: 8000 },
   { value: "review", label: "Review Article", wordLimit: 10000 },
-  { value: "briefing-paper", label: "Briefing Paper", wordLimit: 10000 },
+  { value: "briefing-paper", label: "Briefing Paper", wordLimit: null, pageLimit: "3–4 pages" },
   { value: "short-communication", label: "Short Communication", wordLimit: 3000 },
   { value: "technical-report", label: "Technical Report / Risk Assessment", wordLimit: 5000 },
   { value: "field-notes", label: "Field Notes", wordLimit: 1500 },
@@ -28,7 +29,7 @@ export function getManuscriptWordLimit(value: string): number | null {
   );
   if (exact) return exact.wordLimit;
 
-  if (type.includes("briefing")) return 10000;
+  if (type.includes("briefing")) return null;
   if (type.includes("research")) return 8000;
   if (type.includes("review")) return 10000;
   if (type.includes("short") || type.includes("communication")) return 3000;

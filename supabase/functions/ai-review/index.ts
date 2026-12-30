@@ -21,10 +21,10 @@ serve(async (req) => {
 
 Your job is to review a manuscript submission and provide a structured assessment against the journal's author guidelines.
 
-MANUSCRIPT TYPES & WORD LIMITS:
+MANUSCRIPT TYPES & LENGTH LIMITS:
 - Research Articles: Original research (max 8,000 words) — must follow IMRAD structure
 - Review Articles: Comprehensive reviews (max 10,000 words)
-- Briefing Papers: Detailed, authoritative and publicly accessible syntheses of current literature (max 10,000 words) — must include or be accompanied by a 3-4 page non-technical summary
+- Briefing Papers: Detailed, authoritative and publicly accessible syntheses of current literature (3-4 pages in total)
 - Short Communications: Brief reports (max 3,000 words)
 - Technical Reports / Risk Assessments: Environmental risks and technical analyses (max 5,000 words) — non-IMRAD structure (Executive Summary, Background, Objectives, Technical Assessment, Findings, Recommendations, Conclusions)
 - Conservation News: Current conservation issues from last 6 months (max 2,000 words) — abstract up to 150 words, 3-5 keywords, free-form narrative (no IMRAD required), must cite a Source of the News
@@ -44,7 +44,8 @@ BRIEFING PAPER REQUIREMENTS:
 - Inform and promote discussion or debate on a topical, controversial or poorly understood subject
 - Accessible to specialists, non-specialists and the general public without sacrificing scientific accuracy
 - IMRAD structure is not required
-- A 3-4 page non-technical summary must accompany the main review; do not claim to have inspected it when full text is unavailable
+- The complete Briefing Paper must be 3-4 pages long; this is the total paper length, not a separate non-technical summary
+- Do not claim to have verified page length when full text or reliable page information is unavailable
 - Multiple authors with contrasting expertise are typical and encouraged, but not mandatory
 - Originality may be a novel synthesis, perspective or framework; new empirical findings are not required
 

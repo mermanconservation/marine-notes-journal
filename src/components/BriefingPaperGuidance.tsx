@@ -13,8 +13,7 @@ const BriefingPaperGuidance = () => (
     <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground">
       <li>Inform and promote discussion of a topical, controversial or poorly understood subject.</li>
       <li>Provide a detailed review of current literature and a synthesis of the field; IMRAD structure is not required.</li>
-      <li>Keep the main review within 10,000 words, excluding the abstract, keywords, references and non-technical summary.</li>
-      <li>Include a 3–4 page non-technical summary with the submission, either in the manuscript or as a supplementary file.</li>
+      <li>Keep the entire Briefing Paper to 3–4 pages; this is the total length, not a separate summary.</li>
       <li>Multiple authors with contrasting expertise are typical and encouraged, but not mandatory.</li>
     </ul>
   </div>

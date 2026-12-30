@@ -16,7 +16,7 @@ test("registration is not indexing and links must use HTTPS", () => {
 });
 
 import { normaliseOpenAlex } from "../supabase/functions/index-metrics/metrics";
-test("automatic metrics preserve source zeros and do not invent missing figures", () => {
+test("manually checked metrics preserve source zeros and do not invent missing figures", () => {
   const source = { id: openAlexIndex.profile_url, issn: ["2979-8841"], works_count: 0, cited_by_count: 0, summary_stats: { h_index: 0 } };
   expect(normaliseOpenAlex(source, "2026-12-24")?.works).toBe(0);
   expect(normaliseOpenAlex(source, "2026-12-24")?.hIndex).toBe(0);

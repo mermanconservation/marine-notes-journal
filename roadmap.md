@@ -59,3 +59,6 @@
 # Index Copernicus registration
 - [x] Add the registered ICI World of Journals profile to the indexing directory, with its eISSN and official profile button.
 - [x] Verify that no indexed status or ICV score is shown and existing cards remain unchanged.
+# Manual indexing metrics
+- [x] Replace automatic OpenAlex checks with an administrator-only manual button.
+- [x] Require administrator authentication in the checking function and verify that the public indexing page makes no metrics request.

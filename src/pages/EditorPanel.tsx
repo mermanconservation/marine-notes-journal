@@ -10,18 +10,9 @@ import { Lock, Upload, Check, Loader2, Pencil, Plus, BookOpen, Download } from "
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { publicationPdfPath } from "@/utils/publicationPdfPath";
+import { MANUSCRIPT_TYPES } from "@/lib/manuscriptTypes";
 
-const ARTICLE_TYPES = [
-  "Research Article",
-  "Review Article",
-  "Short Communication",
-  "Technical Report / Risk Assessment",
-  "Conservation News",
-  "Field Notes",
-  "Observational Reports",
-  "Case Study",
-  "Methodology Paper",
-];
+const ARTICLE_TYPES = MANUSCRIPT_TYPES.map((type) => type.label);
 
 interface DbArticle {
   id: number;

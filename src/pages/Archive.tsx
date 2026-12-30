@@ -13,6 +13,7 @@ import { useToast } from "@/hooks/use-toast";
 import { volumeYear } from "@/utils/volumeYear";
 import ArticleUsage from "@/components/ArticleUsage";
 import { trackArticleUsage } from "@/lib/usageTracking";
+import { MANUSCRIPT_TYPES } from "@/lib/manuscriptTypes";
 
 
 const Archive = () => {
@@ -104,7 +105,7 @@ const Archive = () => {
   }, [articles, journalIssues]);
 
   const years = Array.from(new Set(volumes.map((v: any) => String(v.year)))).sort();
-  const articleTypes = ["All Types", "Research Article", "Review Article", "Short Communication", "Case Study", "Technical Report / Risk Assessment", "Field Notes", "Observational Reports", "Conservation News"];
+  const articleTypes = ["All Types", ...MANUSCRIPT_TYPES.map((type) => type.label)];
 
   const filteredVolumes = volumes.filter(volume => {
     return selectedYear === "" || volume.year.toString() === selectedYear;

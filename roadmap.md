@@ -52,3 +52,7 @@
 
 # Author names in indexing metadata
 - [x] Remove academic titles from machine-readable author names (OpenAlex recommendation, 24/12/2026). Approved by the publisher; applied, regenerated and verified in both live harvesting formats, with visible bylines and PDFs unchanged.
+# Briefing Papers
+- [x] Add Briefing Paper to author and editor submission forms, publishing categories and archive filters.
+- [x] Add automated review rules for literature synthesis, public accessibility, the 3–4 page non-technical summary and non-mandatory multi-author teams.
+- [ ] Confirm the 10,000-word main-review limit with the publisher; 10,000 is currently configured to match Review Articles.

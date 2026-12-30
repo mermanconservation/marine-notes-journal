@@ -16,6 +16,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2, Plus, FileText, Clock, CheckCircle, XCircle, RotateCcw, LogOut, Upload, Check, Bot, Heart, Paperclip, Download, Link2 } from "lucide-react";
 import { AiReviewNote, isAiReviewComment } from "@/components/AiReviewNote";
+import { MANUSCRIPT_TYPES } from "@/lib/manuscriptTypes";
+import BriefingPaperGuidance from "@/components/BriefingPaperGuidance";
 
 const STATUS_MAP: Record<string, { label: string; color: string; icon: any }> = {
   pending: { label: "Pending Review", color: "bg-yellow-100 text-yellow-800", icon: Clock },
@@ -24,18 +26,6 @@ const STATUS_MAP: Record<string, { label: string; color: string; icon: any }> = 
   accepted: { label: "Accepted", color: "bg-green-100 text-green-800", icon: CheckCircle },
   rejected: { label: "Rejected", color: "bg-red-100 text-red-800", icon: XCircle },
 };
-
-const MANUSCRIPT_TYPES = [
-  { value: "research-article", label: "Research Article" },
-  { value: "review", label: "Review Article" },
-  { value: "short-communication", label: "Short Communication" },
-  { value: "technical-report", label: "Technical Report / Risk Assessment" },
-  { value: "field-notes", label: "Field Notes" },
-  { value: "observational-reports", label: "Observational Reports" },
-  { value: "conservation-news", label: "Conservation News" },
-  { value: "case-study", label: "Case Study" },
-  { value: "methodology", label: "Methodology Paper" },
-];
 
 interface Submission {
   id: string;
@@ -639,6 +629,7 @@ const AuthorDashboard = () => {
                       </SelectContent>
                     </Select>
                   </div>
+                  {form.manuscriptType === "briefing-paper" && <BriefingPaperGuidance />}
                   <div className="space-y-2">
                     <Label>Abstract *</Label>
                     <Textarea value={form.abstract} onChange={e => setForm({ ...form, abstract: e.target.value })} rows={6} placeholder="Enter abstract (up to 250 words)" required />

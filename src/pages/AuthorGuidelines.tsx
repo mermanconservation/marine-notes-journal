@@ -12,6 +12,7 @@ const AuthorGuidelines = () => {
       items: [
         "Research Articles: Original research (max 8,000 words)",
         "Review Articles: Comprehensive reviews (max 10,000 words)",
+        "Briefing Papers: Detailed, authoritative and accessible syntheses of current knowledge on topics of wider public interest (max 10,000 words, plus a 3–4 page non-technical summary)",
         "Short Communications: Brief reports (max 3,000 words)",
         "Technical Reports / Risk Assessments: Comprehensive assessments of environmental risks and technical analyses of marine infrastructure projects and conservation challenges (max 5,000 words)",
         "Conservation News: Updates, reports, and announcements on current conservation issues from the last 6 months (max 2,000 words)",
@@ -31,6 +32,18 @@ const AuthorGuidelines = () => {
         "Conservation News should report on events, developments, or issues from the last 6 months",
         "Maximum word count: 2,000 words (excluding abstract, keywords, and references)",
         "Visual documentation (photographs, maps, infographics) is encouraged where available"
+      ]
+    },
+    {
+      title: "Briefing Papers",
+      items: [
+        "Prepared by experts in a form accessible to specialists, non-specialists and the general public",
+        "Present detailed, authoritative, peer-reviewed syntheses of current knowledge on selected topics of wider public interest in marine science",
+        "Inform and promote discussion and debate on topical, controversial or poorly understood subjects in marine biology in its broadest sense",
+        "Consist of a detailed review of current literature and a synthesis of the field; the IMRAD structure is not required",
+        "Include a 3–4 page non-technical summary with the submission, either within the manuscript or as a supplementary file",
+        "Are typically authored by multiple people with contrasting expertise; this is encouraged rather than mandatory",
+        "Maximum word count: 10,000 words for the main review, excluding abstract, keywords, references and the non-technical summary"
       ]
     },
     {
@@ -100,7 +113,7 @@ const AuthorGuidelines = () => {
                 </CardHeader>
                 <CardContent>
                   <p className="mb-4">
-                    Marine Notes Journal welcomes original research articles, reviews, conservation news, and communications 
+                    Marine Notes Journal welcomes original research articles, reviews, briefing papers, conservation news, and communications
                     in all areas of marine science, with particular emphasis on conservation biology, 
                     ecology, oceanography, and sustainable resource management.
                   </p>

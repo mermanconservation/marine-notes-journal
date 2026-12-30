@@ -243,6 +243,7 @@ ${sub.cover_letter ? `Cover Letter: ${sub.cover_letter}` : ""}`;
 Accepted manuscript types and their word limits:
 - Research Articles: Original research (max 8,000 words)
 - Review Articles: Comprehensive reviews (max 10,000 words)
+- Briefing Papers: Detailed, authoritative and publicly accessible syntheses of current literature on topics of wider public interest (max 10,000 words, plus a 3-4 page non-technical summary)
 - Short Communications: Brief reports (max 3,000 words)
 - Technical Reports / Risk Assessments: Comprehensive assessments of environmental risks and technical analyses of marine infrastructure projects and conservation challenges (max 5,000 words)
 - Conservation News: Updates, reports, and announcements on current conservation issues from the last 6 months (max 2,000 words)
@@ -279,6 +280,7 @@ Check for:
 - Abstract coherence and flow
 - Species names should be in italics at first mention (check if scientific names appear correctly formatted)
 - SI units should be used throughout
+- For Briefing Papers, assess whether technical concepts are explained clearly enough for non-specialists without sacrificing scientific accuracy
 
 Score strictly: below 60 should fail. Minor issues (a few typos) can still pass with warnings.`,
       manuscriptContext,
@@ -344,6 +346,15 @@ TYPE-SPECIFIC RULES:
 **Review Articles:**
 - Comprehensive reviews of existing literature
 - Max 10,000 words
+
+**Briefing Papers:**
+- Detailed, authoritative synthesis of current knowledge on a topic of wider public interest in marine science
+- Must inform and promote discussion or debate on a topical, controversial or poorly understood subject
+- Must contain a detailed review of current literature and a synthesis of the field; do not require IMRAD structure
+- Must be accessible to specialists, non-specialists and the general public while remaining scientifically accurate
+- Must include or be accompanied by a 3-4 page non-technical summary; do not infer its presence from a file name or claim to have inspected it when full text is unavailable
+- Typically authored by multiple people with contrasting expertise; this is encouraged, not a reason to reject a single-author manuscript
+- Max 10,000 words for the main review, excluding abstract, keywords, references and the non-technical summary
 
 **Short Communications:**
 - Brief reports of preliminary or limited findings
@@ -411,7 +422,7 @@ ORCID IDs:
 - Authors are encouraged to provide ORCID identifiers
 - Check if ORCID ID is provided for the corresponding author
 
-Be lenient for Field Notes and Conservation News which may not require extensive ethics statements. Be stricter for Research Articles, Review Articles, and Case Studies.`,
+Be lenient for Field Notes and Conservation News which may not require extensive ethics statements. Be stricter for Research Articles, Review Articles, Briefing Papers, and Case Studies.`,
       manuscriptContext,
       "ethics_check",
     );
@@ -430,6 +441,7 @@ Consider:
 - Does the cover letter (if provided) explain the contribution?
 - Are there signs of AI-generated boilerplate text?
 - For Conservation News: is the news recent (last 6 months) and does it cite a clear source?
+- For Briefing Papers and Review Articles, originality may be a novel synthesis, perspective or framework; do not require new empirical findings
 
 Note: You cannot check against a plagiarism database. Provide your best assessment of originality based on the text quality and specificity. Be lenient — this is an indicative check, not a definitive one.`,
       manuscriptContext,
@@ -692,7 +704,7 @@ Check for:
 - Are references relevant to the manuscript's topic?
 
 Expected reference counts by type:
-- Research Articles / Review Articles: 20+ references expected
+- Research Articles / Review Articles / Briefing Papers: 20+ references expected
 - Technical Reports: 10+ references expected
 - Short Communications / Case Studies: 5+ references (do not flag a count of 5 or more as too low)
 - Observational Reports: 5+ references

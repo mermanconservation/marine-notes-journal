@@ -28,6 +28,8 @@ import { volumeYear } from "@/utils/volumeYear";
 import { useIssues } from "@/hooks/useIssues";
 import { normalizeArticleType } from "../../supabase/functions/_shared/articleType";
 import { publicationPdfPath } from "@/utils/publicationPdfPath";
+import { MANUSCRIPT_TYPES } from "@/lib/manuscriptTypes";
+import BriefingPaperGuidance from "@/components/BriefingPaperGuidance";
 
 const STATUS_OPTIONS = [
   { value: "pending", label: "Pending", color: "bg-yellow-100 text-yellow-800" },
@@ -234,10 +236,6 @@ const EditorSubmissions = () => {
   };
 
   // Editor-uploads-for-author dialog
-  const MANUSCRIPT_TYPES = [
-    "research-article", "review", "short-communication", "technical-report",
-    "field-notes", "observational-reports", "conservation-news", "case-study", "methodology",
-  ];
   const [showAuthorUpload, setShowAuthorUpload] = useState(false);
   const [authorUploadSaving, setAuthorUploadSaving] = useState(false);
   const [authorUploadFile, setAuthorUploadFile] = useState<File | null>(null);
@@ -1742,10 +1740,13 @@ const EditorSubmissions = () => {
                   <Select value={authorUploadForm.manuscript_type} onValueChange={(v) => setAuthorUploadForm(p => ({ ...p, manuscript_type: v }))}>
                     <SelectTrigger><SelectValue placeholder="Select type" /></SelectTrigger>
                     <SelectContent>
-                      {MANUSCRIPT_TYPES.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+                      {MANUSCRIPT_TYPES.map(t => <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>)}
                     </SelectContent>
                   </Select>
                 </div>
+                {authorUploadForm.manuscript_type === "briefing-paper" && (
+                  <div className="md:col-span-2"><BriefingPaperGuidance /></div>
+                )}
                 <div>
                   <Label>Keywords *</Label>
                   <Input value={authorUploadForm.keywords} onChange={(e) => setAuthorUploadForm(p => ({ ...p, keywords: e.target.value }))} placeholder="comma separated" />

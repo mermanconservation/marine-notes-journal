@@ -9,6 +9,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2, Download, Wand2, FileText, Check, AlertTriangle, Upload } from "lucide-react";
+import { getManuscriptWordLimit } from "@/lib/manuscriptTypes";
 
 interface ManuscriptFormatterProps {
   open: boolean;
@@ -21,19 +22,6 @@ interface ManuscriptFormatterProps {
   userId?: string | null;
   onFileUploaded?: () => void;
 }
-
-const WORD_LIMITS: Record<string, number> = {
-  "Research Article": 8000,
-  "Review Article": 10000,
-  "Short Communication": 3000,
-  "Technical Report": 5000,
-  "Risk Assessment": 5000,
-  "Conservation News": 2000,
-  "Field Notes": 1500,
-  "Observational Report": 3000,
-  "Case Study": 5000,
-  "Methodology Paper": 6000,
-};
 
 const FORMATTING_RULES = [
   { label: "Double-spaced text", key: "doubleSpaced" },
@@ -68,28 +56,7 @@ const ManuscriptFormatter = ({
 
   const wordCount = content.trim() ? content.split(/\s+/).filter(Boolean).length : 0;
 
-  // Find matching word limit
-  const getWordLimit = (): number | null => {
-    const type = manuscriptType.toLowerCase();
-    for (const [key, limit] of Object.entries(WORD_LIMITS)) {
-      if (type.includes(key.toLowerCase()) || key.toLowerCase().includes(type)) {
-        return limit;
-      }
-    }
-    // Fuzzy match
-    if (type.includes("research")) return 8000;
-    if (type.includes("review")) return 10000;
-    if (type.includes("short") || type.includes("communication")) return 3000;
-    if (type.includes("technical") || type.includes("risk")) return 5000;
-    if (type.includes("conservation")) return 2000;
-    if (type.includes("field")) return 1500;
-    if (type.includes("observational")) return 3000;
-    if (type.includes("case")) return 5000;
-    if (type.includes("methodology") || type.includes("method")) return 6000;
-    return null;
-  };
-
-  const wordLimit = getWordLimit();
+  const wordLimit = getManuscriptWordLimit(manuscriptType);
   const isOverLimit = wordLimit !== null && wordCount > wordLimit;
 
   const extractFromPdf = async () => {

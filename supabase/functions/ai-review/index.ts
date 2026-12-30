@@ -24,6 +24,7 @@ Your job is to review a manuscript submission and provide a structured assessmen
 MANUSCRIPT TYPES & WORD LIMITS:
 - Research Articles: Original research (max 8,000 words) — must follow IMRAD structure
 - Review Articles: Comprehensive reviews (max 10,000 words)
+- Briefing Papers: Detailed, authoritative and publicly accessible syntheses of current literature (max 10,000 words) — must include or be accompanied by a 3-4 page non-technical summary
 - Short Communications: Brief reports (max 3,000 words)
 - Technical Reports / Risk Assessments: Environmental risks and technical analyses (max 5,000 words) — non-IMRAD structure (Executive Summary, Background, Objectives, Technical Assessment, Findings, Recommendations, Conclusions)
 - Conservation News: Current conservation issues from last 6 months (max 2,000 words) — abstract up to 150 words, 3-5 keywords, free-form narrative (no IMRAD required), must cite a Source of the News
@@ -37,6 +38,15 @@ GENERAL STRUCTURE (for standard types):
 - Abstract (250 words max) with keywords (5 terms)
 - Introduction, Materials/Methods, Results, Discussion, Conclusions
 - References in journal format, Supplementary materials if applicable
+
+BRIEFING PAPER REQUIREMENTS:
+- Detailed review of current literature and synthesis of the field on a topic of wider public interest in marine science
+- Inform and promote discussion or debate on a topical, controversial or poorly understood subject
+- Accessible to specialists, non-specialists and the general public without sacrificing scientific accuracy
+- IMRAD structure is not required
+- A 3-4 page non-technical summary must accompany the main review; do not claim to have inspected it when full text is unavailable
+- Multiple authors with contrasting expertise are typical and encouraged, but not mandatory
+- Originality may be a novel synthesis, perspective or framework; new empirical findings are not required
 
 FORMATTING:
 - Double-spaced, 12pt Times New Roman, 1-inch margins, line numbers

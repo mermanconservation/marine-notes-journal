@@ -9,6 +9,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
 import { Upload, FileText, AlertCircle, CheckCircle, Mail } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { MANUSCRIPT_TYPES } from "@/lib/manuscriptTypes";
+import BriefingPaperGuidance from "@/components/BriefingPaperGuidance";
 import {
   Dialog,
   DialogContent,
@@ -289,18 +291,14 @@ ${formData.correspondingAuthor}`;
                           <SelectValue placeholder="Select manuscript type" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="research-article">Research Article</SelectItem>
-                          <SelectItem value="review">Review Article</SelectItem>
-                          <SelectItem value="short-communication">Short Communication</SelectItem>
-                          <SelectItem value="technical-report">Technical Report / Risk Assessment</SelectItem>
-                          <SelectItem value="field-notes">Field Notes</SelectItem>
-                          <SelectItem value="observational-reports">Observational Reports</SelectItem>
-                          <SelectItem value="conservation-news">Conservation News</SelectItem>
-                          <SelectItem value="case-study">Case Study</SelectItem>
-                          <SelectItem value="methodology">Methodology Paper</SelectItem>
+                          {MANUSCRIPT_TYPES.map((type) => (
+                            <SelectItem key={type.value} value={type.value}>{type.label}</SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </div>
+
+                    {formData.manuscriptType === "briefing-paper" && <BriefingPaperGuidance />}
 
                     <div>
                       <Label htmlFor="abstract">Abstract *</Label>

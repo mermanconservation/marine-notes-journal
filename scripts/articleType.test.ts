@@ -6,9 +6,9 @@ test("Short Communication submission keys are accepted for publishing", () => {
   expect(normalizeArticleType("short-communication")).toBe("Short Communication");
 });
 
-test("all nine submission categories map to publication labels", () => {
+test("all ten submission categories map to publication labels", () => {
   const expected = {
-    research_article: "Research Article", review_article: "Review Article",
+    research_article: "Research Article", review_article: "Review Article", briefing_paper: "Briefing Paper",
     short_communication: "Short Communication", technical_report: "Technical Report / Risk Assessment",
     conservation_news: "Conservation News", field_notes: "Field Notes",
     observational_reports: "Observational Reports", case_study: "Case Study",
@@ -20,6 +20,9 @@ test("all nine submission categories map to publication labels", () => {
     expect(normalizeArticleType(label)).toBe(label);
   }
   expect(normalizeArticleType("review")).toBe("Review Article");
+  expect(normalizeArticleType("briefing-paper")).toBe("Briefing Paper");
+  expect(normalizeArticleType("briefing_papers")).toBe("Briefing Paper");
+  expect(normalizeArticleType("Briefing Papers")).toBe("Briefing Paper");
 });
 
 test("unknown or non-text article categories remain rejected", () => {

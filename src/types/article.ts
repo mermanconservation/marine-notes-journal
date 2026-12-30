@@ -19,7 +19,7 @@ export interface Article {
   authors: string;
   orcidIds?: string[];
   affiliations?: string[];
-  type: "Research" | "Notes" | "Review" | "Case Study" | "Conservation News" | "Technical Report / Risk Assessment";
+  type: "Research" | "Notes" | "Review" | "Case Study" | "Conservation News" | "Technical Report / Risk Assessment" | "Briefing Paper";
   publicationDate: string;
   pdfUrl: string;
   resolverUrl: string;

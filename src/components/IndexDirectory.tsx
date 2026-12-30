@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useJournalIndexes } from "@/hooks/useJournalIndexes";
 import { openAlexIndex, metricText, type JournalIndex } from "@/lib/journalIndexes";
@@ -11,6 +12,24 @@ function IndexLogo({ entry }: { entry: JournalIndex }) {
   const [failed, setFailed] = useState(false);
   return entry.logo_url && !failed ? <img src={entry.logo_url} alt={`${entry.name} logo`} onError={() => setFailed(true)} className="mb-4 h-14 max-w-full object-contain object-left" /> : null;
 }
+function IndexCopernicusCard({ entry }: { entry: JournalIndex }) {
+  return <Card data-testid="index-copernicus-card">
+    <CardHeader>
+      <IndexLogo entry={entry} />
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <CardTitle>{entry.name}</CardTitle>
+        <Badge variant={entry.status === "indexed" ? "default" : "outline"}>{entry.status === "indexed" ? "Indexed" : "Registered"}</Badge>
+      </div>
+    </CardHeader>
+    <CardContent className="space-y-4">
+      <p className="text-sm font-medium">eISSN 2979-8841</p>
+      <p className="text-muted-foreground">{entry.description}</p>
+      <Button asChild className="w-fit">
+        <a href={entry.profile_url} target="_blank" rel="noopener noreferrer">View journal profile<span className="sr-only"> in {entry.name}</span></a>
+      </Button>
+    </CardContent>
+  </Card>;
+}
 export default function IndexDirectory({ compact = false }: { compact?: boolean }) {
   const query = useJournalIndexes();
   const entries = query.data ?? [openAlexIndex];
@@ -19,7 +38,7 @@ export default function IndexDirectory({ compact = false }: { compact?: boolean 
     <p className="text-muted-foreground">Where the journal is discoverable. Registration is distinguished from confirmed indexing; external figures are reported only with a source and date.</p>
     {query.isError && <p role="status" className="text-sm text-muted-foreground">The directory could not be refreshed. Showing the confirmed OpenAlex profile from the website catalog.</p>}
     <div className="grid gap-5 md:grid-cols-2">
-      {entries.map(entry => <Card key={entry.id}>
+      {entries.map(entry => entry.slug === "index-copernicus" ? <IndexCopernicusCard key={entry.id} entry={entry} /> : <Card key={entry.id}>
         <CardHeader><IndexLogo entry={entry} /><div className="flex flex-wrap items-center justify-between gap-2"><CardTitle>{entry.name}</CardTitle><Badge variant={entry.status === "indexed" ? "default" : "outline"}>{entry.status === "indexed" ? "Indexed" : "Registered — indexing not confirmed"}</Badge></div></CardHeader>
         <CardContent className="space-y-4">
           <p className="text-muted-foreground">{entry.description}</p>

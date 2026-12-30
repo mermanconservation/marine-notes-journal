@@ -56,3 +56,6 @@
 - [x] Add Briefing Paper to author and editor submission forms, publishing categories and archive filters.
 - [x] Add automated review rules for literature synthesis, public accessibility, the 3–4 page total length and non-mandatory multi-author teams.
 - [x] Publisher clarified on 30/12/2026 that 3–4 pages is the complete Briefing Paper length; removed the separate-summary and 10,000-word main-review rules.
+# Index Copernicus registration
+- [x] Add the registered ICI World of Journals profile to the indexing directory, with its eISSN and official profile button.
+- [x] Verify that no indexed status or ICV score is shown and existing cards remain unchanged.
